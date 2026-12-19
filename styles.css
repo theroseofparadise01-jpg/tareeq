@@ -99,9 +99,9 @@ body{font-family:'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--i
 .audio-row{display:flex;gap:8px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
 #reciterSelect{background:var(--paper);border:1px solid var(--line);color:var(--ink);padding:10px 14px;border-radius:12px;font-family:inherit;flex:1;min-width:160px}
 .modal-colors{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
-.hl-green{background:#d1fae5;color:#064e3b;border-color:#064e3b}
-.hl-yellow{background:#fef08a;color:#713f12;border-color:#713f12}
-.hl-pink{background:#fce7f3;color:#831843;border-color:#831843}
+.hl-green{background:#34d399;color:#064e3b;border-color:#059669;font-weight:700}
+.hl-yellow{background:#fcd34d;color:#78350f;border-color:#d97706;font-weight:700}
+.hl-pink{background:#f472b6;color:#831843;border-color:#db2777;font-weight:700}
 .tafsir-box{background:var(--paper);padding:16px;border-radius:14px;border:1px solid var(--line);max-height:220px;overflow-y:auto}
 .tafsir-box small{color:var(--gold);font-weight:700;display:block;margin-bottom:6px}
 #modalTafsirText{font-size:15px;line-height:1.9;color:var(--ink)}
@@ -125,8 +125,8 @@ body{font-family:'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--i
 .footer-brand{display:flex;gap:10px;align-items:center;justify-content:center;margin-bottom:8px}
 .footer-brand strong{font-family:'Amiri',serif;font-size:20px}
 .dedication{background:var(--paper);border:1px solid var(--gold);border-radius:20px;padding:26px;margin:24px 0;text-align:right}
-.dedication h3{color:var(--gold);font-family:'Amiri',serif;font-size:22px;margin-bottom:14px;text-align:center}
-.dedication p{font-family:'Amiri',serif;font-size:18px;line-height:2.2;margin-bottom:14px}
+.dedication h3{color:var(--gold);font-family:'Amiri',serif;font-size:26px;margin-bottom:18px;text-align:center}
+.dedication p{font-family:'Amiri',serif;font-size:21px;line-line-height:2;margin-bottom:10px}
 .tg-links{margin:24px 0}
 .tg-links h3{color:var(--gold);font-family:'Amiri',serif;font-size:22px;margin-bottom:16px}
 .tg-card{display:flex;gap:14px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:12px;text-decoration:none;color:var(--ink);transition:.2s}
