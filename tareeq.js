@@ -151,6 +151,8 @@ function setView(name){
   $$("[data-view]").forEach(function(b){b.classList.toggle("active",b.dataset.view===name);});
   window.scrollTo({top:0,behavior:"instant"});
   if(name==="quran"&&!surahs.length)loadSurahs();
+  if(name==="listen"&&surahs.length)drawListenList(surahs);
+  if(name==="listen"&&!surahs.length)loadSurahs();
   if(name==="dua")renderDua();
 }
 document.addEventListener("click",function(e){var b=e.target.closest("[data-view]");if(b){e.preventDefault();setView(b.dataset.view);}});
@@ -240,11 +242,13 @@ function openSurah(n){
 }
 function renderSurah(n,data){
   var td=data.text,tf=data.tafsir;
-  var bismala=(n!==1&&n!==9)?'<div class="bismala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>':'';
-  $("#surahText").innerHTML=bismala+td.map(function(a,i){
+  $("#surahText").innerHTML=td.map(function(a,i){
     var cleanText=a.text.replace(/\s*[\(（]?\s*[۝٠-٩\d]+\s*[\)）]?\s*$/,'').trim();
+    if(i===0&&n!==1&&n!==9){
+      cleanText=cleanText.replace(/^بِسْمِ[^ب]*الرَّحِيمِ\s*/,'').trim();
+    }
     var tafsir=tf[i]?tf[i].text:"التفسير غير متوفر.";
-    return '<span class="ayah" data-global="'+a.number+'" data-ayah="'+a.numberInSurah+'" data-text="'+cleanText.replace(/"/g,'&quot;')+'" data-tafsir="'+tafsir.replace(/"/g,'&quot;')+'" onclick="showAyahModal(this)">'+cleanText+' </span>';
+    return '<span class="ayah" data-global="'+a.number+'" data-ayah="'+a.numberInSurah+'" data-text="'+cleanText.replace(/"/g,'&quot;')+'" data-tafsir="'+tafsir.replace(/"/g,'&quot;')+'" onclick="showAyahModal(this)">'+cleanText+' <span class="ayah-num">'+AR(a.numberInSurah)+'</span></span>';
   }).join("");
   localStorage.setItem("tq-read","1");
 }
@@ -330,7 +334,84 @@ function checkBookmark(){
   else{banner.style.display="none";}
 }
 
-/* ── مكتبة الأدعية ── */
+/* ── القرآن بالاستماع ── */
+var listenState={surah:0,ayahIndex:0,playing:false,reciter:"maher",data:null};
+function initListen(){
+  var tabs=$$(".reciter-btn");
+  tabs.forEach(function(b){b.onclick=function(){tabs.forEach(function(x){x.classList.remove("active");});b.classList.add("active");listenState.reciter=b.dataset.r;if(listenState.playing&&listenState.data){listenPlay();}};});
+  var lp=$("#listenPrev"),lpp=$("#listenPlayPause"),ln=$("#listenNext"),ls=$("#listenStop");
+  if(lp)lp.onclick=function(){if(listenState.data&&listenState.ayahIndex>0){listenState.ayahIndex--;listenPlay();}};
+  if(ln)ln.onclick=function(){if(listenState.data&&listenState.ayahIndex<listenState.data.ayahs.length-1){listenState.ayahIndex++;listenPlay();}};
+  if(lpp)lpp.onclick=function(){if(!listenState.data)return;if(listenState.playing){pauseListen();}else{listenPlay();}};
+  if(ls)ls.onclick=function(){stopListen();toast("⏹ تم الإيقاف");};
+  var lsch=$("#listenSearch");
+  if(lsch)lsch.addEventListener("input",function(e){var q=e.target.value.trim();drawListenList(!q?surahs:surahs.filter(function(s){return s.name.indexOf(q)!==-1;}));});
+}
+function drawListenList(list){
+  var el=$("#listenList");if(!el)return;
+  el.className="surah-grid";
+  el.innerHTML=list.map(function(s){return '<button class="surah-chip" data-n="'+s.number+'"><span class="sc-num">'+AR(s.number)+'</span><span class="sc-name">'+s.name.replace("سُورَةُ ","")+'</span></button>';}).join("");
+  el.querySelectorAll(".surah-chip").forEach(function(b){b.onclick=function(){listenOpenSurah(+b.dataset.n);};});
+}
+function listenOpenSurah(n){
+  var s=surahs.find(function(x){return x.number===n;});if(!s)return;
+  if(window.__listenAudio){window.__listenAudio.pause();window.__listenAudio=null;}
+  listenState.surah=n;
+  $("#listenControls").hidden=false;
+  $("#nowPlaying").textContent="سُورَة "+s.name.replace("سُورَةُ ","");
+  if(listenState.data&&listenState.data.surah===n){listenState.ayahIndex=0;listenPlay();return;}
+  var el=$("#listenList");el.innerHTML='<div class="empty-state">جاري التحميل...</div>';
+  fetch(QAPI+"/surah/"+n+"/quran-uthmani?t="+Date.now()).then(function(r){return r.json();}).then(function(j){
+    listenState.data={surah:n,ayahs:j.data.ayahs};
+    listenState.ayahIndex=0;
+    drawListenList(surahs);
+    listenPlay();
+  }).catch(function(){el.innerHTML='<div class="empty-state">تعذّر التحميل.</div>';});
+}
+function listenPlay(){
+  if(!listenState.data)return;
+  var a=listenState.data.ayahs[listenState.ayahIndex];
+  var edition=listenState.reciter==="yasser"?"ar.yasser":"ar.mahermuaiqly";
+  var key=edition+"-"+a.number;
+  var url="https://cdn.islamic.network/quran/audio/128/"+edition+"/"+a.number+".mp3";
+  if(window.__listenAudio){window.__listenAudio.pause();}
+  getCachedAudio(key).then(function(blob){
+    if(blob){
+      window.__listenAudio=new Audio(URL.createObjectURL(blob));
+      startListenAudio();
+    }else{
+      window.__listenAudio=new Audio(url);
+      window.__listenAudio.oncanplay=function(){startListenAudio();cacheAudio(url,key);};
+      window.__listenAudio.onerror=function(){toast("تعذّر التحميل");};
+    }
+  }).catch(function(){
+    window.__listenAudio=new Audio(url);
+    window.__listenAudio.oncanplay=function(){startListenAudio();};
+  });
+}
+function startListenAudio(){
+  window.__listenAudio.play().then(function(){
+    listenState.playing=true;
+    $("#listenPlayPause").textContent="⏸ إيقاف مؤقت";
+    $("#listenProgress").textContent="الآية "+AR(listenState.ayahIndex+1)+" من "+AR(listenState.data.ayahs.length);
+  }).catch(function(){toast("اضغط تشغيل مرة ثانية");});
+  window.__listenAudio.onended=function(){
+    if(listenState.ayahIndex<listenState.data.ayahs.length-1){
+      listenState.ayahIndex++;listenPlay();
+    }else{stopListen();toast("✓ انتهت السورة، تقبّل الله");}
+  };
+}
+function pauseListen(){
+  if(window.__listenAudio){window.__listenAudio.pause();}
+  listenState.playing=false;
+  $("#listenPlayPause").textContent="▶ استئناف";
+}
+function stopListen(){
+  if(window.__listenAudio){window.__listenAudio.pause();window.__listenAudio=null;}
+  listenState.playing=false;
+  $("#listenPlayPause").textContent="▶ تشغيل";
+}
+ /* ── مكتبة الأدعية ── */
 function renderDua(){
   var tabs=$("#duaTabs"),list=$("#duaList");if(!tabs||!list)return;
   var keys=Object.keys(DUA_LIB);
@@ -394,7 +475,7 @@ function buildHome(){
 
 /* ── التهيئة ── */
 function init(){
-  initAdhkar();initTasbih();initQuran();buildHome();setDailyQuote();
+ initAdhkar();initTasbih();initQuran();initListen();buildHome(); setDailyQuote();
   loadSurahs();
   var tt=$("#themeToggle"),ttop=$("#themeTop");
   if(tt)tt.onclick=function(){document.body.classList.toggle("light");localStorage.setItem("tq-light",document.body.classList.contains("light"));};
