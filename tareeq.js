@@ -6,32 +6,58 @@ var $=function(s){return document.querySelector(s);};
 var $$=function(s){return document.querySelectorAll(s);};
 var AR=function(n){return String(n).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d];});};
 var QAPI="https://api.alquran.cloud/v1";
+var TWO_DAYS=2*86400000;
 
 function toast(m){var t=$("#toast");if(!t)return;t.textContent=m;t.classList.add("show");clearTimeout(window.__tt);window.__tt=setTimeout(function(){t.classList.remove("show");},2500);}
 function buzz(v){try{navigator.vibrate&&navigator.vibrate(v);}catch(e){}}
+
+/* ── وقفة اليوم (كل يومين) ── */
+var QUOTES=[
+ "القليل الدائم خيرٌ من الكثير المنقطع.",
+ "اجعل لسانك رطباً بذكر الله.",
+ "من قرأ حرفاً من كتاب الله فله حسنة، والحسنة بعشر أمثالها.",
+ "الذكر حياة القلوب، وغفلة القلب موتها.",
+ "اقترب من الله خطوة، يأتك هرولة.",
+ "لا تحقرن من المعروف شيئاً ولو كلمة طيبة.",
+ "الطمأنينة الحقيقية في القرب من الله.",
+ "اصبر على طاعة الله، وداوم على الذكر ولو قليلاً.",
+ "القرآن شافع لأهله يوم القيامة.",
+ "اللهم أعنّا على ذكرك وشكرك وحسن عبادتك.",
+ "من لزِم الذكرَ وجدَ اللهَ قريباً.",
+ "اجعل خاتمة يومك استغفاراً، وبدايته بسملة."
+];
+var SUBS=["خذ من يومك لحظةً للذكر.","داوم، ولو على القليل.","الذكر نور القلب.","لا تفوّت وِردك اليوم.","اجعل لله نصيباً من وقتك."];
+function setDailyQuote(){
+  var pair=Math.floor(Date.now()/TWO_DAYS);
+  var m=$("#dqMain"),sb=$("#dqSub");
+  if(m)m.textContent=QUOTES[pair%QUOTES.length];
+  if(sb)sb.textContent=SUBS[pair%SUBS.length];
+}
 
 /* ── الأذكار الموسّعة ── */
 var dhikrData={
  morning:[
   {text:"أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ.",count:1},
-  {text:"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ... فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ.",count:1},
+  {text:"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي، فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ.",count:1},
   {text:"بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ.",count:3},
   {text:"رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا.",count:3},
-  {text:"يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ.",count:1},
+  {text:"يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ.",count:1},
   {text:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.",count:100},
-  {text:"اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي.",count:3},
-  {text:"حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ.",count:7}
+  {text:"اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ.",count:3},
+  {text:"حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ.",count:7},
+  {text:"اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ.",count:1}
  ],
  evening:[
   {text:"أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ.",count:1},
   {text:"أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ.",count:3},
-  {text:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ.",count:1},
-  {text:"حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ.",count:7},
-  {text:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ.",count:3},
-  {text:"أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ.",count:100}
+  {text:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ.",count:1},
+  {text:"حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ.",count:7},
+  {text:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ.",count:3},
+  {text:"أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ.",count:100},
+  {text:"اللَّهُمَّ مَا أَمْسَى بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ.",count:1}
  ],
  study:[
-  {text:"رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي وَاحْلُلْ عُقْدَةً مِنْ لِسَانِي.",count:1},
+  {text:"رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي وَاحْلُلْ عُقْدَةً مِنْ لِسَانِي يَفْقَهُوا قَوْلِي.",count:1},
   {text:"اللَّهُمَّ انْفَعْنِي بِمَا عَلَّمْتَنِي، وَعَلِّمْنِي مَا يَنْفَعُنِي، وَزِدْنِي عِلْمًا.",count:1},
   {text:"اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا.",count:1}
  ],
@@ -39,10 +65,10 @@ var dhikrData={
   {text:"بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا.",count:1},
   {text:"اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ.",count:3},
   {text:"آيَةُ الْكُرْسِيِّ.",count:1},
-  {text:"سُبْحَانَ اللَّهِ (33) الْحَمْدُ لِلَّهِ (33) اللَّهُ أَكْبَرُ (34).",count:1}
+  {text:"سُبْحَانَ اللَّهِ (٣٣) الْحَمْدُ لِلَّهِ (٣٣) اللَّهُ أَكْبَرُ (٣٤).",count:1}
  ],
  mosque:[
-  {text:"بِسْمِ اللَّهِ وَلَجْنَا، وَبِسْمِ اللَّهِ خَرَجْنَا، وَعَلَى اللَّهِ تَوَكَّلْنَا.",count:1},
+  {text:"بِسْمِ اللَّهِ وَلَجْنَا، وَبِسْمِ اللَّهِ خَرَجْنَا، وَعَلَى اللَّهِ رَبِّنَا تَوَكَّلْنَا.",count:1},
   {text:"اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ.",count:1}
  ],
  jumua:[
@@ -86,7 +112,7 @@ var DUA_LIB={
  ]
 };
 
-/* ── الأسئلة التأملية (بدل رسالة إلى قلبك) ── */
+/* ── الأسئلة التأملية (كل يومين) ── */
 var REFLECTIONS=[
  "لو كان يومك الأخير، شن تسوي؟",
  "شن الشيء اللي لو عملته اليوم، راح يفرّحك يوم القيامة؟",
@@ -105,16 +131,16 @@ var REFLECTIONS=[
  "شن العمل اللي لو ماتّ عليه، يشفع لك؟"
 ];
 
-/* ── تدبّر آية (آية + 3 أسئلة) ── */
+/* ── تدبّر آية (كل يومين) ── */
 var TADABBUR=[
  {ayah:"أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ",ref:"الرعد · ٢٨",q:["ما الشيء اللي يطمئن قلبك غير ذكر الله؟","هل جرّبت تذكر الله وقت الضيق؟","كيف تجعل الذكر عادة يومية؟"]},
  {ayah:"وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا",ref:"الطلاق · ٢",q:["ما معنى التقوى في حياتك اليومية؟","هل مرّ عليك موقف خرجت منه بالتقوى؟","كيف تزيد تقواك هذا الأسبوع؟"]},
  {ayah:"إِنَّ مَعَ الْعُسْرِ يُسْرًا",ref:"الشرح · ٦",q:["ما العسر اللي تمرّ فيه الآن؟","كيف تستحضر اليقين بالفرج؟","ما نعمة مخفية في وسط العسر؟"]},
  {ayah:"وَقُل رَّبِّ زِدْنِي عِلْمًا",ref:"طه · ١١٤",q:["ما العلم اللي تحتاجه اليوم؟","كيف تطلب العلم بإخلاص؟","من علّمك شيئاً فاشكره."]},
  {ayah:"لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا",ref:"البقرة · ٢٨٦",q:["ما الشيء اللي تحسّه فوق طاقتك؟","كيف تستعين بالله على التكليف؟","هل تعرف أن الله رحيم بك؟"]},
- {ayah:"فَإِنَّ مَعَ الْعُسْرِ يُسْرًا",ref:"الشرح · ٥",q:["ما الهمّ اللي حملته اليوم؟","كيف تسلّمه لله؟","تذكّر: وعد الله حق."]},
- {ayah:"وَعَدَ اللَّهُ الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ",ref:"النور · ٥٥",q:["ما العمل الصالح اللي وعدك الله عليه؟","كيف تثبت على الإيمان؟","هل واثق بوعد الله؟"]},
- {ayah:"إِنَّ اللَّهَ مَعَ الصَّابِرِينَ",ref:"البقرة · ١٥٣",q:["على ماذا تصبر الآن؟","كيف تجعل صبرك جميلاً؟","تذكّر: الله معك."]}
+ {ayah:"إِنَّ اللَّهَ مَعَ الصَّابِرِينَ",ref:"البقرة · ١٥٣",q:["على ماذا تصبر الآن؟","كيف تجعل صبرك جميلاً؟","تذكّر: الله معك."]},
+ {ayah:"وَعَسَىٰ أَن تَكْرَهُوا شَيْئًا وَهُوَ خَيْرٌ لَّكُمْ",ref:"البقرة · ٢١٦",q:["هل مرّ عليك أمر كرهته ثم رأيت خيره؟","كيف ترضى بقضاء الله؟","سل الله حسن الظن به."]},
+ {ayah:"إِنَّ رَحْمَتَ اللَّهِ قَرِيبٌ مِّنَ الْمُحْسِنِينَ",ref:"الأعراف · ٥٦",q:["من أحسنت إليه اليوم؟","كيف تجعل إحسانك لله؟","تذكّر: رحمة الله قريبة."]}
 ];
 
 /* ── التنقل ── */
@@ -130,15 +156,13 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-view
 
 /* ── الأذكار ── */
 function initAdhkar(){
-  var tabsEl=$("#adhkarTabs");
-  if(tabsEl){
-    tabsEl.innerHTML=[["morning","☀️ الصباح"],["evening","🌙 المساء"],["study","📚 الدراسة"],["sleep","😴 النوم"],["mosque","🕌 المسجد"],["jumua","🕌 الجمعة"],["daily","✨ يومية"]].map(function(t,i){
-      return '<button class="adhkar-tab '+(i===0?"active":"")+'" data-kind="'+t[0]+'">'+t[1]+'</button>';
-    }).join("");
-    tabsEl.querySelectorAll(".adhkar-tab").forEach(function(tab){
-      tab.onclick=function(){tabsEl.querySelectorAll(".adhkar-tab").forEach(function(t){t.classList.remove("active");});tab.classList.add("active");kind=tab.dataset.kind;renderAdhkar();};
-    });
-  }
+  var tabsEl=$("#adhkarTabs");if(!tabsEl)return;
+  tabsEl.innerHTML=[["morning","☀️ الصباح"],["evening","🌙 المساء"],["study","📚 الدراسة"],["sleep","😴 النوم"],["mosque","🕌 المسجد"],["jumua","🕌 الجمعة"],["daily","✨ يومية"]].map(function(t,i){
+    return '<button class="adhkar-tab '+(i===0?"active":"")+'" data-kind="'+t[0]+'">'+t[1]+'</button>';
+  }).join("");
+  tabsEl.querySelectorAll(".adhkar-tab").forEach(function(tab){
+    tab.onclick=function(){tabsEl.querySelectorAll(".adhkar-tab").forEach(function(t){t.classList.remove("active");});tab.classList.add("active");kind=tab.dataset.kind;renderAdhkar();};
+  });
   renderAdhkar();
 }
 function renderAdhkar(){
@@ -167,8 +191,15 @@ function initTasbih(){
 function loadSurahs(){
   if(surahs.length){drawSurahList(surahs);return;}
   var el=$("#surahList");if(!el)return;
-  el.innerHTML='<div class="empty-state">جاري التحميل...</div>';
-  fetch(QAPI+"/surah?t="+Date.now()).then(function(r){return r.json();}).then(function(j){surahs=j.data;drawSurahList(surahs);}).catch(function(){el.innerHTML='<div class="empty-state">تعذّر التحميل.</div>';});
+  el.innerHTML='<div class="empty-state">جاري تحميل السور...</div>';
+  fetch(QAPI+"/surah?t="+Date.now()).then(function(r){return r.json();}).then(function(j){
+    if(j&&j.data&&j.data.length){surahs=j.data;drawSurahList(surahs);}
+    else fallbackSurahs();
+  }).catch(function(){fallbackSurahs();});
+}
+function fallbackSurahs(){
+  surahs=SURAHS.map(function(n,i){return {number:i+1,name:"سُورَةُ "+n};});
+  drawSurahList(surahs);
 }
 function drawSurahList(list){
   var el=$("#surahList");if(!el)return;
@@ -180,11 +211,12 @@ function initQuran(){
   var sb=$("#surahSearch");
   if(sb)sb.addEventListener("input",function(e){var q=e.target.value.trim();drawSurahList(!q?surahs:surahs.filter(function(s){return s.name.indexOf(q)!==-1;}));});
   var bb=$("#backToSurahs");if(bb)bb.onclick=function(){$("#surahReader").hidden=true;$("#quranMainView").hidden=false;checkBookmark();};
-  var cm=$("#closeAyahModal");if(cm)cm.onclick=function(){$("#ayahModal").hidden=true;};
+  var cm=$("#closeAyahModal");if(cm)cm.onclick=function(){$("#ayahModal").hidden=true;if(window.__audio){window.__audio.pause();}};
+  var pb=$("#playAyahBtn");if(pb)pb.onclick=playAyah;
+  var st=$("#stopAyahBtn");if(st)st.onclick=function(){if(window.__audio){window.__audio.pause();toast("⏹ متوقف");}};
   checkBookmark();
 }
-function openSurah(n,hl){
-  if(!surahs.length)return;
+function openSurah(n){
   var s=surahs.find(function(x){return x.number===n;});if(!s)return;
   $("#quranMainView").hidden=true;$("#surahReader").hidden=false;
   $("#surahTitle").textContent=s.name;
@@ -192,19 +224,19 @@ function openSurah(n,hl){
   fetch(QAPI+"/surah/"+n+"/editions/quran-uthmani,ar.muyassar?t="+Date.now()).then(function(r){return r.json();}).then(function(j){
     var td=j.data[0].ayahs,tf=j.data[1].ayahs;
     $("#surahText").innerHTML=td.map(function(a,i){
-      return '<span class="ayah" data-surah="'+n+'" data-ayah="'+a.numberInSurah+'" data-text="'+a.text.replace(/"/g,'&quot;')+'" data-tafsir="'+tf[i].text.replace(/"/g,'&quot;')+'" onclick="showAyahModal(this)">'+a.text+' </span>';
+      return '<span class="ayah" data-global="'+a.number+'" data-ayah="'+a.numberInSurah+'" data-text="'+a.text.replace(/"/g,'&quot;')+'" data-tafsir="'+(tf[i]?tf[i].text:"").replace(/"/g,'&quot;')+'" onclick="showAyahModal(this)">'+a.text+' </span>';
     }).join("");
     localStorage.setItem("tq-read","1");
-  }).catch(function(){$("#surahText").innerHTML='<div class="empty-state">فشل التحميل.</div>';});
+  }).catch(function(){$("#surahText").innerHTML='<div class="empty-state">تعذّر التحميل، تأكد من الإنترنت.</div>';});
 }
 window.showAyahModal=function(el){
   window.__lastAyah=el;
   $("#modalAyahTitle").textContent="الآية "+AR(el.dataset.ayah);
-  $("#modalTafsirText").textContent=el.dataset.tafsir;
+  $("#modalTafsirText").textContent=el.dataset.tafsir||"—";
   $("#ayahModal").hidden=false;
   $("#modalBookmarkBtn").onclick=function(){
-    localStorage.setItem("tq-bookmark",JSON.stringify({surah:el.dataset.surah,ayah:el.dataset.ayah}));
-    toast("🔖 تم الحفظ");$("#ayahModal").hidden=true;checkBookmark();
+    localStorage.setItem("tq-bookmark",JSON.stringify({surah:el.closest("#surahText").querySelector(".ayah").dataset.surah||"",ayah:el.dataset.ayah}));
+    toast("🔖 تم الحفظ");$("#ayahModal").hidden=true;
   };
 };
 window.setAyahColor=function(color){
@@ -212,10 +244,17 @@ window.setAyahColor=function(color){
   el.style.background=color||"";el.style.padding="2px 4px";el.style.borderRadius="4px";
   $("#ayahModal").hidden=true;toast(color?"🎨 تم التلوين":"أُزيل اللون");
 };
+function playAyah(){
+  var el=window.__lastAyah;if(!el){toast("افتح آية أولاً");return;}
+  if(!window.__audio)window.__audio=new Audio();
+  var rec=$("#reciterSelect").value;
+  window.__audio.src="https://cdn.islamic.network/quran/audio/128/"+rec+"/"+el.dataset.global+".mp3";
+  window.__audio.play().then(function(){toast("🎙️ جاري الاستماع");}).catch(function(){toast("تعذّر التشغيل");});
+}
 function checkBookmark(){
   var bm=JSON.parse(localStorage.getItem("tq-bookmark")||"null");
   var banner=$("#bookmarkBanner");if(!banner)return;
-  if(bm){banner.hidden=false;$("#bookmarkText").textContent="🔖 توقفت عند السورة "+bm.surah+" · الآية "+AR(bm.ayah);$("#resumeBookmarkBtn").onclick=function(){openSurah(+bm.surah,bm.ayah);};}
+  if(bm){banner.hidden=false;$("#bookmarkText").textContent="🔖 توقفت عند الآية "+AR(bm.ayah);$("#resumeBookmarkBtn").onclick=function(){openSurah(+bm.surah);};}
   else{banner.hidden=true;}
 }
 
@@ -234,28 +273,24 @@ function showDua(k){
   list.innerHTML=(DUA_LIB[k]||[]).map(function(x){return '<article class="duaa-card"><h3>'+x[0]+'</h3><p class="duaa-text">'+x[1]+'</p><div class="duaa-source">'+x[2]+'</div></article>';}).join("");
 }
 
-/* ── بطاقة السؤال التأملي ── */
+/* ── بطاقات الرئيسية (كل يومين) ── */
 function buildReflectionCard(){
-  var dayNum=Math.floor(Date.now()/86400000);
-  var q=REFLECTIONS[dayNum%REFLECTIONS.length];
+  var pair=Math.floor(Date.now()/TWO_DAYS);
+  var q=REFLECTIONS[pair%REFLECTIONS.length];
   var card=document.createElement("div");
   card.className="zad-card";card.id="reflectionCard";
   card.innerHTML='<h2>💭 سؤال يفكّر</h2><div class="reflection-box"><p>'+q+'</p></div>';
   return card;
 }
-
-/* ── بطاقة تدبّر آية ── */
 function buildTadabburCard(){
-  var dayNum=Math.floor(Date.now()/86400000);
-  var t=TADABBUR[dayNum%TADABBUR.length];
+  var pair=Math.floor(Date.now()/TWO_DAYS);
+  var t=TADABBUR[pair%TADABBUR.length];
   var card=document.createElement("div");
   card.className="zad-card";card.id="tadabburCard";
   var qs=t.q.map(function(x,i){return '<div class="tadabbur-q"><b>'+(i+1)+'. </b>'+x+'</div>';}).join("");
   card.innerHTML='<h2>📖 تدبّر آية</h2><div class="tadabbur-ayah">﴿ '+t.ayah+' ﴾ <span class="ma-ref">['+t.ref+']</span></div><div class="tadabbur-questions">'+qs+'</div>';
   return card;
 }
-
-/* ── تنبيه المناسبات ── */
 function checkEvent(){
   var d=new Date(),dd=String(d.getDate()).padStart(2,"0"),mm=String(d.getMonth()+1).padStart(2,"0"),yy=d.getFullYear();
   fetch("https://api.aladhan.com/v1/gToH?date="+dd+"-"+mm+"-"+yy+"&_t="+Date.now()).then(function(r){return r.json();}).then(function(j){
@@ -271,8 +306,6 @@ function checkEvent(){
     }
   }).catch(function(){});
 }
-
-/* ── الرئيسية ── */
 function buildHome(){
   var home=$("#home");if(!home)return;
   var anchor=home.querySelector(".daily-quote");
@@ -289,7 +322,8 @@ function buildHome(){
 
 /* ── التهيئة ── */
 function init(){
-  initAdhkar();initTasbih();initQuran();buildHome();
+  initAdhkar();initTasbih();initQuran();buildHome();setDailyQuote();
+  loadSurahs();
   var tt=$("#themeToggle"),ttop=$("#themeTop");
   if(tt)tt.onclick=function(){document.body.classList.toggle("light");localStorage.setItem("tq-light",document.body.classList.contains("light"));};
   if(ttop)ttop.onclick=function(){document.body.classList.toggle("light");localStorage.setItem("tq-light",document.body.classList.contains("light"));};
