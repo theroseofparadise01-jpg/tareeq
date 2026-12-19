@@ -96,7 +96,12 @@ body{font-family:'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--i
 .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
 #modalAyahTitle{font-family:'Amiri',serif;font-size:22px;color:var(--gold)}
 #closeAyahModal{background:var(--paper);border:0;color:var(--ink);width:32px;height:32px;border-radius:50%;font-size:16px;cursor:pointer}
+.audio-row{display:flex;gap:8px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+#reciterSelect{background:var(--paper);border:1px solid var(--line);color:var(--ink);padding:10px 14px;border-radius:12px;font-family:inherit;flex:1;min-width:160px}
 .modal-colors{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.hl-green{background:#d1fae5;color:#064e3b;border-color:#064e3b}
+.hl-yellow{background:#fef08a;color:#713f12;border-color:#713f12}
+.hl-pink{background:#fce7f3;color:#831843;border-color:#831843}
 .tafsir-box{background:var(--paper);padding:16px;border-radius:14px;border:1px solid var(--line);max-height:220px;overflow-y:auto}
 .tafsir-box small{color:var(--gold);font-weight:700;display:block;margin-bottom:6px}
 #modalTafsirText{font-size:15px;line-height:1.9;color:var(--ink)}
@@ -114,16 +119,14 @@ body{font-family:'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--i
 .tadabbur-questions{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
 .tadabbur-q{background:var(--cream);padding:14px;border-radius:12px;border:1px solid var(--line);font-size:15px}
 .tadabbur-q b{color:var(--gold)}
-.zad-nav{display:flex;gap:10px;margin-top:14px}
 .ma-ref{color:var(--muted);font-size:14px}
 .event-banner{background:linear-gradient(135deg,var(--gold),#8a6d1a);color:#0a0f0d;padding:16px 20px;border-radius:16px;font-weight:700;margin-bottom:20px;display:flex;gap:10px;align-items:center}
 .footer{margin-top:40px;padding:30px 0;border-top:1px solid var(--line);text-align:center}
 .footer-brand{display:flex;gap:10px;align-items:center;justify-content:center;margin-bottom:8px}
 .footer-brand strong{font-family:'Amiri',serif;font-size:20px}
-.dua-parents{background:var(--paper);border:1px solid var(--gold);border-radius:20px;padding:26px;margin:24px 0;text-align:right}
-.dua-parents h3{color:var(--gold);font-family:'Amiri',serif;font-size:22px;margin-bottom:14px;text-align:center}
-.dua-parents p{font-family:'Amiri',serif;font-size:18px;line-height:2.2;margin-bottom:14px}
-.dua-parents b{color:var(--green-l)}
+.dedication{background:var(--paper);border:1px solid var(--gold);border-radius:20px;padding:26px;margin:24px 0;text-align:right}
+.dedication h3{color:var(--gold);font-family:'Amiri',serif;font-size:22px;margin-bottom:14px;text-align:center}
+.dedication p{font-family:'Amiri',serif;font-size:18px;line-height:2.2;margin-bottom:14px}
 .tg-links{margin:24px 0}
 .tg-links h3{color:var(--gold);font-family:'Amiri',serif;font-size:22px;margin-bottom:16px}
 .tg-card{display:flex;gap:14px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:12px;text-decoration:none;color:var(--ink);transition:.2s}
@@ -132,7 +135,6 @@ body{font-family:'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--i
 .tg-card b{flex:1;font-size:15px}
 .tg-card small{color:var(--green-l);font-weight:700}
 .prayer-note{background:var(--cream);border-radius:16px;padding:20px;margin:20px 0;border:1px solid var(--line)}
-.prayer-note h3{color:var(--gold);margin-bottom:10px}
 .prayer-note b{color:var(--green-l)}
 .copyright{color:var(--muted);font-size:12px}
 .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--green);color:#fff;padding:14px 26px;border-radius:30px;opacity:0;transition:.3s;z-index:9999;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
