@@ -13,7 +13,7 @@ function toast(m){var t=$("#toast");if(!t)return;t.textContent=m;t.classList.add
 function buzz(v){try{navigator.vibrate&&navigator.vibrate(v);}catch(e){}}
 function fmtTime(s){s=Math.floor(s||0);var m=Math.floor(s/60),sec=s%60;return AR(m)+":"+AR(String(sec).padStart(2,"0"));}
 
-/* ── تخزين الصوت offline (IndexedDB) ── */
+/* ── تخزين الصوت offline ── */
 function cacheAudio(url,key){
   fetch(url).then(function(r){return r.blob();}).then(function(blob){
     var req=indexedDB.open("tq-audio",1);
@@ -30,7 +30,7 @@ function getCachedAudio(key){
   });
 }
 
-/* ── وقفة اليوم (كل يومين) ── */
+/* ── وقفة اليوم ── */
 var QUOTES=["القليل الدائم خيرٌ من الكثير المنقطع.","اجعل لسانك رطباً بذكر الله.","من قرأ حرفاً من كتاب الله فله حسنة، والحسنة بعشر أمثالها.","الذكر حياة القلوب، وغفلة القلب موتها.","اقترب من الله خطوة، يأتك هرولة.","لا تحقرن من المعروف شيئاً ولو كلمة طيبة.","الطمأنينة الحقيقية في القرب من الله.","اصبر على طاعة الله، وداوم على الذكر ولو قليلاً.","القرآن شافع لأهله يوم القيامة.","اللهم أعنّا على ذكرك وشكرك وحسن عبادتك.","من لزِم الذكرَ وجدَ اللهَ قريباً.","اجعل خاتمة يومك استغفاراً، وبدايته بسملة."];
 var SUBS=["خذ من يومك لحظةً للذكر.","داوم، ولو على القليل.","الذكر نور القلب.","لا تفوّت وِردك اليوم.","اجعل لله نصيباً من وقتك."];
 function setDailyQuote(){var pair=Math.floor(Date.now()/TWO_DAYS);var m=$("#dqMain"),sb=$("#dqSub");if(m)m.textContent=QUOTES[pair%QUOTES.length];if(sb)sb.textContent=SUBS[pair%SUBS.length];}
@@ -98,7 +98,7 @@ var DUA_LIB={
  "للشفاء":[["دعاء الشفاء","أَذْهِبِ الْبَأْسَ رَبَّ النَّاسِ، اشْفِ أَنْتَ الشَّافِي، لَا شِفَاءَ إِلَّا شِفَاؤُكَ","متفق عليه"]]
 };
 
-  /* ── أذكار اليوم (كل يومين) ── */
+/* ── أذكار اليوم (كل يومين) ── */
 var ZIKR_SETS=[
  [["أَسْتَغْفِرُ اللَّهَ",100],["سُبْحَانَ اللَّهِ",100],["الْحَمْدُ لِلَّهِ",100],["لَا إِلَهَ إِلَّا اللَّهُ",100]],
  [["سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",100],["سُبْحَانَ اللَّهِ الْعَظِيمِ",100],["لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",100],["أَسْتَغْفِرُ اللَّهَ",100]],
@@ -107,6 +107,7 @@ var ZIKR_SETS=[
  [["سُبْحَانَ اللَّهِ",100],["الْحَمْدُ لِلَّهِ",100],["اللَّهُ أَكْبَرُ",100],["لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ",100]],
  [["أَسْتَغْفِرُ اللَّهَ",33],["سُبْحَانَ اللَّهِ",33],["الْحَمْدُ لِلَّهِ",33],["لَا إِلَهَ إِلَّا اللَّهُ",33]]
 ];
+
 /* ── الأسئلة التأملية (كل يومين) ── */
 var REFLECTIONS=["لو كان يومك الأخير، شن تسوي؟","شن الشيء اللي لو عملته اليوم، راح يفرّحك يوم القيامة؟","لو ملاك كتب اسمك في قائمة أهل الجنة، شن أول شي تسوي؟","شن الذنب اللي تستحي تلتقي الله فيه؟ اتركه اليوم.","لو صلاتك آخر صلاة، كيف راح تصلّيها؟","شن النعمة اللي نسيتها اليوم؟ قل: الحمد لله.","لو قدر ترجّع يوم، شن تصلح؟ ابدأ من الحين.","شن اللي يخلي قلبك حيّ؟ داوم عليه.","لو كل ذكر = شجرة في جنتك، كم شجرة زرعت اليوم؟","شن الشيء اللي يؤخّرك عن الله؟ اقطعه اليوم.","لو دعوت دعوة واحدة مستجابة، شن تطلب؟","هل سامحت اللي أذاك؟ الراحة في العفو.","شن وِردك اللي ما تقدر تفوّته؟ داوم عليه.","لو الدنيا ساعة، كيف تبي تقضيها؟","شن العمل اللي لو ماتّ عليه، يشفع لك؟"];
 
@@ -157,7 +158,7 @@ function initTasbih(){
   var p=$("#tasbihPhrase");if(p)p.textContent=phrases[pi];
 }
 
-/* ── القرآن (قراءة + تفسير + أرقام + بسملة) ── */
+/* ── القرآن (قراءة + تفسير + أرقام) ── */
 function loadSurahs(){
   if(surahs.length){drawSurahList(surahs);if($("#listenList"))drawListenList(surahs);return;}
   var el=$("#surahList");if(!el)return;
@@ -283,7 +284,9 @@ function renderDua(){
 }
 function showDua(k){var list=$("#duaList");list.innerHTML=(DUA_LIB[k]||[]).map(function(x){return '<article class="duaa-card"><h3>'+x[0]+'</h3><p class="duaa-text">'+x[1]+'</p><div class="duaa-source">'+x[2]+'</div></article>';}).join("");}
 
-  function buildZikrCard(){
+/* ── بطاقات الرئيسية (كل يومين) ── */
+function buildReflectionCard(){var pair=Math.floor(Date.now()/TWO_DAYS);var q=REFLECTIONS[pair%REFLECTIONS.length];var card=document.createElement("div");card.className="zad-card";card.id="reflectionCard";card.innerHTML='<h2>💭 سؤال يفكّر</h2><div class="reflection-box"><p>'+q+'</p></div>';return card;}
+function buildZikrCard(){
   var pair=Math.floor(Date.now()/TWO_DAYS);
   var set=ZIKR_SETS[pair%ZIKR_SETS.length];
   var card=document.createElement("div");
@@ -300,8 +303,6 @@ function showDua(k){var list=$("#duaList");list.innerHTML=(DUA_LIB[k]||[]).map(f
   },50);
   return card;
 }
-/* ── بطاقات الرئيسية (كل يومين) ── */
-function buildReflectionCard(){var pair=Math.floor(Date.now()/TWO_DAYS);var q=REFLECTIONS[pair%REFLECTIONS.length];var card=document.createElement("div");card.className="zad-card";card.id="reflectionCard";card.innerHTML='<h2>💭 سؤال يفكّر</h2><div class="reflection-box"><p>'+q+'</p></div>';return card;}
 function buildTadabburCard(){var pair=Math.floor(Date.now()/TWO_DAYS);var t=TADABBUR[pair%TADABBUR.length];var card=document.createElement("div");card.className="zad-card";card.id="tadabburCard";var qs=t.q.map(function(x,i){return '<div class="tadabbur-q"><b>'+(i+1)+'. </b>'+x+'</div>';}).join("");card.innerHTML='<h2>📖 تدبّر آية</h2><div class="tadabbur-ayah">﴿ '+t.ayah+' ﴾ <span class="ma-ref">['+t.ref+']</span></div><div class="tadabbur-questions">'+qs+'</div>';return card;}
 function checkEvent(){
   var d=new Date(),dd=String(d.getDate()).padStart(2,"0"),mm=String(d.getMonth()+1).padStart(2,"0"),yy=d.getFullYear();
@@ -319,10 +320,8 @@ function buildHome(){
   var home=$("#home");if(!home)return;
   var anchor=home.querySelector(".daily-quote");
   if(!$("#reflectionCard")){var rc=buildReflectionCard();if(anchor)anchor.insertAdjacentElement("beforebegin",rc);else home.appendChild(rc);}
-  if(!$("#zikrCard")){
-    var zc=buildZikrCard();
-    var rc3=$("#reflectionCard");if(rc3)rc3.insertAdjacentElement("afterend",zc);else home.appendChild(zc);
-  }                 if(!$("#tadabburCard")){var tc=buildTadabburCard();var rc2=$("#reflectionCard");if(rc2)rc2.insertAdjacentElement("afterend",tc);else home.appendChild(tc);}
+  if(!$("#zikrCard")){var zc=buildZikrCard();var rc3=$("#reflectionCard");if(rc3)rc3.insertAdjacentElement("afterend",zc);else home.appendChild(zc);}
+  if(!$("#tadabburCard")){var tc=buildTadabburCard();var rc2=$("#zikrCard")||$("#reflectionCard");if(rc2)rc2.insertAdjacentElement("afterend",tc);else home.appendChild(tc);}
   checkEvent();
 }
 
@@ -332,18 +331,10 @@ function init(){
   loadSurahs();
   var tt=$("#themeToggle"),ttop=$("#themeTop");
   if(tt)tt.onclick=function(){document.body.classList.toggle("light");localStorage.setItem("tq-light",document.body.classList.contains("light"));};
-  if(!$("#tadabburCard")){var tc=buildTadabburCard();var rc2=$("#zikrCard")||$("#reflectionCard");if(rc2)rc2.insertAdjacentElement("afterend",tc);else home.appendChild(tc);}
+  if(ttop)ttop.onclick=function(){document.body.classList.toggle("light");localStorage.setItem("tq-light",document.body.classList.contains("light"));};
   if(localStorage.getItem("tq-light")==="true")document.body.classList.add("light");
   var td=$("#todayDate");if(td)td.textContent=new Intl.DateTimeFormat("ar",{weekday:"long",day:"numeric",month:"long"}).format(new Date());
   console.log("✅ طريقي إلى الجنة شغال");
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
-.zikr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
-.zikr-btn{background:var(--green-d);border:1px solid var(--gold);border-radius:16px;padding:18px 12px;cursor:pointer;color:var(--ink);font-family:inherit;display:flex;flex-direction:column;gap:8px;align-items:center;transition:.2s;min-height:110px}
-.zikr-btn:hover{transform:translateY(-3px);border-color:var(--green-l)}
-.zikr-btn.done{background:linear-gradient(135deg,var(--green),var(--green-d));border-color:var(--green-l)}
-.zikr-text{font-family:'Amiri',serif;font-size:17px;line-height:1.6;color:var(--gold)}
-.zikr-btn.done .zikr-text{color:#fff}
-.zikr-count{font-size:13px;color:var(--muted);font-weight:700}
-.zikr-btn.done .zikr-count{color:var(--green-l)}
