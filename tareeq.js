@@ -146,7 +146,7 @@ var TADABBUR=[
 /* ── التنقل ── */
 function setView(name){
   var sec=document.getElementById(name);if(!sec)return;
-  $$(".view").forEach(function(v){v.classList.toggle("active",v.id===name);});
+  $$(".view").forEach(function(v){v.style.display=(v.id===name)?"block":"none";});
   $$("[data-view]").forEach(function(b){b.classList.toggle("active",b.dataset.view===name);});
   window.scrollTo({top:0,behavior:"instant"});
   if(name==="quran"&&!surahs.length)loadSurahs();
@@ -210,15 +210,15 @@ function drawSurahList(list){
 function initQuran(){
   var sb=$("#surahSearch");
   if(sb)sb.addEventListener("input",function(e){var q=e.target.value.trim();drawSurahList(!q?surahs:surahs.filter(function(s){return s.name.indexOf(q)!==-1;}));});
-  var bb=$("#backToSurahs");if(bb)bb.onclick=function(){$("#surahReader").hidden=true;$("#quranMainView").hidden=false;checkBookmark();};
-  var cm=$("#closeAyahModal");if(cm)cm.onclick=function(){$("#ayahModal").hidden=true;if(window.__audio){window.__audio.pause();}};
+  var bb=$("#backToSurahs");if(bb)bb.onclick=function(){$("#surahReader").style.display="none";$("#quranMainView").style.display="block";checkBookmark();};
+  var cm=$("#closeAyahModal");if(cm)cm.onclick=function(){$("#ayahModal").style.display="none";if(window.__audio){window.__audio.pause();}};
   var pb=$("#playAyahBtn");if(pb)pb.onclick=playAyah;
   var st=$("#stopAyahBtn");if(st)st.onclick=function(){if(window.__audio){window.__audio.pause();toast("⏹ متوقف");}};
   checkBookmark();
 }
 function openSurah(n){
   var s=surahs.find(function(x){return x.number===n;});if(!s)return;
-  $("#quranMainView").hidden=true;$("#surahReader").hidden=false;
+  $("#quranMainView").style.display="none";$("#surahReader").style.display="block";
   $("#surahTitle").textContent=s.name;
   $("#surahText").innerHTML='<div class="empty-state">جاري التحميل...</div>';
   fetch(QAPI+"/surah/"+n+"/editions/quran-uthmani,ar.muyassar?t="+Date.now()).then(function(r){return r.json();}).then(function(j){
@@ -235,16 +235,16 @@ window.showAyahModal=function(el){
   window.__lastAyah=el;
   $("#modalAyahTitle").textContent="الآية "+AR(el.dataset.ayah);
   $("#modalTafsirText").textContent=el.dataset.tafsir||"التفسير غير متوفر.";
-  $("#ayahModal").hidden=false;
+  $("#ayahModal").style.display="flex";
   $("#modalBookmarkBtn").onclick=function(){
     localStorage.setItem("tq-bookmark",JSON.stringify({surah:el.closest("#surahText").querySelector(".ayah").dataset.surah||"",ayah:el.dataset.ayah}));
-    toast("🔖 تم الحفظ");$("#ayahModal").hidden=true;
+    toast("🔖 تم الحفظ");$("#ayahModal").style.display="none";
   };
 };
 window.setAyahColor=function(color){
   var el=window.__lastAyah;if(!el){toast("افتح آية أولاً");return;}
   el.style.background=color||"";el.style.padding="2px 4px";el.style.borderRadius="4px";
-  $("#ayahModal").hidden=true;toast(color?"🎨 تم التلوين":"أُزيل اللون");
+  $("#ayahModal").style.display="none";toast(color?"🎨 تم التلوين":"أُزيل اللون");
 };
 function playAyah(){
   var el=window.__lastAyah;if(!el){toast("افتح آية أولاً");return;}
@@ -256,8 +256,8 @@ function playAyah(){
 function checkBookmark(){
   var bm=JSON.parse(localStorage.getItem("tq-bookmark")||"null");
   var banner=$("#bookmarkBanner");if(!banner)return;
-  if(bm){banner.hidden=false;$("#bookmarkText").textContent="🔖 توقفت عند الآية "+AR(bm.ayah);$("#resumeBookmarkBtn").onclick=function(){openSurah(+bm.surah);};}
-  else{banner.hidden=true;}
+  if(bm){banner.style.display="flex";$("#bookmarkText").textContent="🔖 توقفت عند الآية "+AR(bm.ayah);$("#resumeBookmarkBtn").onclick=function(){openSurah(+bm.surah);};}
+  else{banner.style.display="none";}
 }
 
 /* ── مكتبة الأدعية ── */
