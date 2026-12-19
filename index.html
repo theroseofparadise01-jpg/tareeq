@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d3b2e">
+  <meta name="description" content="طريقي إلى الجنة — رفيق الذكر والطمأنينة.">
+  <title>طريقي إلى الجنة | رفيق الذكر</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#home">
+        <span class="brand-mark">ط</span>
+        <span><strong>طريقي إلى الجنة</strong><small>رفيق الذكر والطمأنينة</small></span>
+      </a>
+      <nav class="side-nav">
+        <button class="nav-item active" data-view="home"><span>⌂</span> الرئيسية</button>
+        <button class="nav-item" data-view="adhkar"><span>✧</span> الأذكار</button>
+        <button class="nav-item" data-view="tasbih"><span>◉</span> المسبحة</button>
+        <button class="nav-item" data-view="quran"><span>۞</span> القرآن الكريم</button>
+        <button class="nav-item" data-view="dua"><span>🤲</span> مكتبة الأدعية</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="verse-mini">﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾<small>الرعد · ٢٨</small></div>
+        <button class="theme-toggle" id="themeToggle">◐ <span>تغيير المظهر</span></button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-brand" data-view="home"><span class="brand-mark">ط</span><strong>طريقي</strong></button>
+        <div class="topbar-note">خطوة صغيرة… إلى جنة أكبر</div>
+        <div class="top-actions">
+          <button class="icon-btn" id="themeTop" title="المظهر">◐</button>
+        </div>
+      </header>
+
+      <section class="view active" id="home">
+        <div class="hero">
+          <div class="hero-copy">
+            <span class="eyebrow">أهلاً بك في طريقي إلى الجنة</span>
+            <h1>اجعل لقلبك<br><em>طريقاً من النور.</em></h1>
+            <p>رفيقك الهادئ للقرآن والذكر، خطوة كل يوم تقرّبك من الجنة.</p>
+            <button class="primary-btn" data-view="adhkar">ابدأ وِردك اليومي <span>←</span></button>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="moon">☾</div><div class="star star-a">✦</div><div class="star star-b">✧</div>
+            <div class="art-caption">واذكر ربك<br><b>إذا نسيت</b></div>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div><span class="eyebrow">مساحتك اليومية</span><h2>من أين نبدأ؟</h2></div>
+          <span class="date-pill" id="todayDate"></span>
+        </div>
+        <div class="feature-grid">
+          <button class="feature-card green-card" data-view="adhkar"><span class="feature-icon">✧</span><span class="feature-title">الأذكار</span><span class="feature-desc">صباحك ومساءك… حصنٌ وطمأنينة</span><span class="card-arrow">←</span></button>
+          <button class="feature-card gold-card" data-view="tasbih"><span class="feature-icon">◉</span><span class="feature-title">المسبحة</span><span class="feature-desc">لحظات ذكر، على مهل</span><span class="card-arrow">←</span></button>
+          <button class="feature-card dark-card" data-view="quran"><span class="feature-icon">۞</span><span class="feature-title">القرآن الكريم</span><span class="feature-desc">تلاوة وتفسير واستماع</span><span class="card-arrow">←</span></button>
+          <button class="feature-card leaf-card" data-view="dua"><span class="feature-icon">🤲</span><span class="feature-title">مكتبة الأدعية</span><span class="feature-desc">أدعية لكل حال</span><span class="card-arrow">←</span></button>
+        </div>
+
+        <div class="daily-quote">
+          <span class="quote-mark">“</span>
+          <div><span class="eyebrow">وقفة اليوم</span><p id="dqMain">القليل الدائم خيرٌ من الكثير المنقطع.</p><small id="dqSub">خذ من يومك لحظةً للذكر.</small></div>
+        </div>
+      </section>
+
+      <section class="view" id="adhkar">
+        <div class="page-intro"><span class="eyebrow">وِردك بين يديك</span><h1>الأذكار</h1></div>
+        <div class="adhkar-tabs" id="adhkarTabs"></div>
+        <div class="dhikr-list" id="dhikrList"></div>
+      </section>
+
+      <section class="view" id="tasbih">
+        <div class="page-intro"><span class="eyebrow">لحظة صفاء</span><h1>المسبحة</h1></div>
+        <div class="tasbih-panel">
+          <div class="tasbih-phrase" id="tasbihPhrase">سُبْحَانَ اللَّهِ</div>
+          <div class="counter" id="counter">٠٠</div>
+          <button class="bead-button" id="countBtn"><span>سبّح</span><small>اضغط هنا</small></button>
+          <div class="tasbih-controls">
+            <button class="soft-btn" id="resetCount">إعادة ↺</button>
+            <button class="soft-btn" id="nextPhrase">تغيير ⇄</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="quran">
+        <div class="page-intro"><span class="eyebrow">نورٌ يُتلى</span><h1>القرآن الكريم</h1></div>
+        <div id="quranMainView">
+          <div id="bookmarkBanner" hidden>
+            <span id="bookmarkText"></span>
+            <button class="soft-btn" id="resumeBookmarkBtn">متابعة ←</button>
+          </div>
+          <input type="text" id="surahSearch" placeholder="ابحث عن اسم السورة...">
+          <div class="surah-grid" id="surahList">جاري التحميل...</div>
+        </div>
+        <div id="surahReader" hidden>
+          <div class="reader-bar">
+            <button class="soft-btn" id="backToSurahs">→ قائمة السور</button>
+            <strong id="surahTitle"></strong>
+            <span class="hint">المس الآية للتفسير والصوت</span>
+          </div>
+          <article class="dhikr-card"><div id="surahText"></div></article>
+        </div>
+        <div id="ayahModal" hidden>
+          <div class="modal-box">
+            <div class="modal-head"><strong id="modalAyahTitle"></strong><button id="closeAyahModal">✕</button></div>
+            <div class="audio-row">
+              <select id="reciterSelect">
+                <option value="ar.maher">🎙️ ماهر المعيقلي</option>
+                <option value="ar.yasser">🎙️ ياسر الدوسري</option>
+              </select>
+              <button class="soft-btn" id="playAyahBtn">▶ استماع</button>
+              <button class="soft-btn" id="stopAyahBtn">⏹</button>
+            </div>
+            <div class="modal-colors">
+              <button class="soft-btn" id="modalBookmarkBtn">🔖 علامة وقوف</button>
+              <button class="soft-btn hl-green" onclick="setAyahColor('#d1fae5')">أخضر</button>
+              <button class="soft-btn hl-yellow" onclick="setAyahColor('#fef08a')">أصفر</button>
+              <button class="soft-btn hl-pink" onclick="setAyahColor('#fce7f3')">وردي</button>
+              <button class="soft-btn" onclick="setAyahColor('')">إزالة</button>
+            </div>
+            <div class="tafsir-box"><small>التفسير الميسر:</small><p id="modalTafsirText"></p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="dua">
+        <div class="page-intro"><span class="eyebrow">لكل حال دعاء</span><h1>🤲 مكتبة الأدعية</h1></div>
+        <div class="dua-tabs" id="duaTabs"></div>
+        <div class="duaa-list" id="duaList"></div>
+      </section>
+
+      <footer class="footer">
+        <div class="footer-brand"><span class="brand-mark">ط</span><strong>طريقي إلى الجنة</strong></div>
+        <p>رفيق الذكر والطمأنينة</p>
+
+        <div class="dedication">
+          <h3>🌿 أثر طيب</h3>
+          <p>اللهم اغفر لوالدي وارحمه، وعافِه واعفُ عنه، وأكرم نُزُله، ووسّع مُدخله، واجعل قبره روضةً من رياض الجنة، اللهم أطِل عمر أمي في صحةٍ وعافية، واحفظها من كل سوء، ولا تحرمني برّها ودعاءها، واجمعني بها وبمن أحب في جنّة الفردوس يارب. 🤲</p>
+          <p>اللهم اجعل هذا العمل خالصاً لوجهك الكريم، وذخراً لي ولوالديّ، وصدقةً جاريةً عن أبي، وأجراً لكل من مرّ عليه وقرأ منه حرفاً، وتقبّله منا بقبولٍ حسن. 🤍</p>
+        </div>
+
+        <div class="tg-links">
+          <h3>📲 قنوات التذكير على تليجرام</h3>
+          <a class="tg-card" href="https://t.me/aslaai" target="_blank" rel="noopener"><span>🕌</span><b>قناة مُنبِّه الصلاة على النبي ﷺ</b><small>انضم ←</small></a>
+          <a class="tg-card" href="https://t.me/adkarx" target="_blank" rel="noopener"><span>📿</span><b>قناة مُنبِّه الاستغفار</b><small>انضم ←</small></a>
+          <a class="tg-card" href="https://t.me/Al_06_M" target="_blank" rel="noopener"><span>🌙</span><b>قناة مُنبِّه الحوقلة</b><small>انضم ←</small></a>
+        </div>
+
+        <div class="prayer-note">
+          <p>إن وجدتَ في هذا العمل ما يلامس قلبك، فلا تنسَ صاحبه من دعوةٍ بظهر الغيب.</p>
+          <b>جزاكم الله خيراً. 🤍</b>
+        </div>
+        <small class="copyright">صُنع بمحبة، ليكون باباً للجنة.</small>
+      </footer>
+    </main>
+  </div>
+
+  <nav class="mobile-nav">
+    <button class="active" data-view="home"><span>⌂</span>الرئيسية</button>
+    <button data-view="adhkar"><span>✧</span>الأذكار</button>
+    <button data-view="tasbih"><span>◉</span>المسبحة</button>
+    <button data-view="quran"><span>۞</span>القرآن</button>
+    <button data-view="dua"><span>🤲</span>أدعية</button>
+  </nav>
+  <div class="toast" id="toast"></div>
+
+<script src="tareeq.js?v=3"></script>
+</body>
+</html>
