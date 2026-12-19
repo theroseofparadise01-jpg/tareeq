@@ -247,9 +247,10 @@ function listenOpenSurah(n,fromTime){
   $("#listenControls").hidden=false;
   $("#nowPlaying").textContent="سُورَة "+s.name.replace("سُورَةُ ","");
   $("#listenProgress").textContent="جاري التحميل...";
-  var edition=listenState.reciter==="yasser"?"ar.yasser":"ar.mahermuaiqly";
+  var edition=listenState.reciter==="yasser"?"yasser":"maher";
+  var surahNum=String(n).padStart(3,"0");
+  var url="https://server"+(edition==="yasser"?"11":"8")+".mp3quran.net/"+edition+"/"+surahNum+".mp3";
   var key="surah-"+edition+"-"+n;
-  var url="https://cdn.islamic.network/quran/audio-surah/128/"+edition+"/"+n+".mp3";
   getCachedAudio(key).then(function(blob){
     if(blob){window.__listenAudio=new Audio(URL.createObjectURL(blob));wireListenAudio(fromTime);}
     else{window.__listenAudio=new Audio(url);window.__listenAudio.oncanplay=function(){wireListenAudio(fromTime);cacheAudio(url,key);};window.__listenAudio.onerror=function(){$("#listenProgress").textContent="تعذّر التحميل - تحقق من الإنترنت";};}
