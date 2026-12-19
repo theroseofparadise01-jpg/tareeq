@@ -188,7 +188,7 @@ function initTasbih(){
   var p=$("#tasbihPhrase");if(p)p.textContent=phrases[pi];
 }
 
-/* ── القرآن (مصحح - الصوت من everyayah) ── */
+/* ── القرآن (مصحح: بدون أرقام + بسملة + offline) ── */
 function loadSurahs(){
   if(surahs.length){drawSurahList(surahs);return;}
   var el=$("#surahList");if(!el)return;
@@ -227,15 +227,26 @@ function openSurah(n){
   $("#quranMainView").style.display="none";$("#surahReader").style.display="block";
   $("#surahTitle").textContent=s.name;
   $("#surahText").innerHTML='<div class="empty-state">جاري التحميل...</div>';
+  var cached=localStorage.getItem("tq-surah-"+n);
+  if(cached){try{renderSurah(n,JSON.parse(cached));return;}catch(e){}}
   fetch(QAPI+"/surah/"+n+"/editions/quran-uthmani,ar.muyassar?t="+Date.now()).then(function(r){return r.json();}).then(function(j){
     if(!j||!j.data||j.data.length<2){$("#surahText").innerHTML='<div class="empty-state">تعذّر تحميل التفسير.</div>';return;}
-    var td=j.data[0].ayahs,tf=j.data[1].ayahs;
-    $("#surahText").innerHTML=td.map(function(a,i){
-      var tafsir=tf[i]?tf[i].text:"التفسير غير متوفر.";
-      return '<span class="ayah" data-ayah="'+a.numberInSurah+'" data-tafsir="'+tafsir.replace(/"/g,'&quot;')+'" onclick="showAyahModal(this)">'+a.text+' </span>';
-    }).join("");
-    localStorage.setItem("tq-read","1");
-  }).catch(function(){$("#surahText").innerHTML='<div class="empty-state">تعذّر التحميل، تأكد من الإنترنت.</div>';});
+    var data={text:j.data[0].ayahs,tafsir:j.data[1].ayahs};
+    try{localStorage.setItem("tq-surah-"+n,JSON.stringify(data));}catch(e){}
+    renderSurah(n,data);
+  }).catch(function(){
+    $("#surahText").innerHTML='<div class="empty-state">تعذّر التحميل، تأكد من الإنترنت.</div>';
+  });
+}
+function renderSurah(n,data){
+  var td=data.text,tf=data.tafsir;
+  var bismala=(n!==1&&n!==9)?'<div class="bismala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>':'';
+  $("#surahText").innerHTML=bismala+td.map(function(a,i){
+    var cleanText=a.text.replace(/\s*[\(（]?\s*[۝٠-٩\d]+\s*[\)）]?\s*$/,'').trim();
+    var tafsir=tf[i]?tf[i].text:"التفسير غير متوفر.";
+    return '<span class="ayah" data-global="'+a.number+'" data-ayah="'+a.numberInSurah+'" data-text="'+cleanText.replace(/"/g,'&quot;')+'" data-tafsir="'+tafsir.replace(/"/g,'&quot;')+'" onclick="showAyahModal(this)">'+cleanText+' </span>';
+  }).join("");
+  localStorage.setItem("tq-read","1");
 }
 window.showAyahModal=function(el){
   window.__lastAyah=el;
@@ -258,19 +269,59 @@ window.setAyahColor=function(color){
 };
 function playAyah(){
   var el=window.__lastAyah;if(!el){toast("افتح آية أولاً");return;}
-  if(window.__audio){window.__audio.pause();}
+  if(window.__audio){window.__audio.pause();window.__audio=null;}
   var rec=$("#reciterSelect").value;
-  var surahNum=String(currentSurah).padStart(3,"0");
-  var ayahNum=String(el.dataset.ayah).padStart(3,"0");
-  var url="";
-  if(rec==="maher"){
-    url="https://everyayah.com/data/Maher_AlMuaiqly_128kbps/"+surahNum+ayahNum+".mp3";
-  }else{
-    url="https://everyayah.com/data/Yasser_Ad-Dossari_128kbps/"+surahNum+ayahNum+".mp3";
-  }
-  window.__audio=new Audio(url);
-  window.__audio.play().then(function(){toast("🎙️ جاري الاستماع");}).catch(function(){toast("تعذّر التشغيل - تحقق من الإنترنت");});
-  window.__audio.onended=function(){toast("✓ انتهى الاستماع");};
+  var globalNum=el.dataset.global;
+  if(!globalNum){toast("خطأ في الآية");return;}
+  var edition=(rec==="yasser")?"ar.yasser":"ar.mahermuaiqly";
+  var key=edition+"-"+globalNum;
+  var url="https://cdn.islamic.network/quran/audio/128/"+edition+"/"+globalNum+".mp3";
+  toast("🎙️ جاري التحميل...");
+  getCachedAudio(key).then(function(blob){
+    if(blob){
+      window.__audio=new Audio(URL.createObjectURL(blob));
+      window.__audio.play().then(function(){toast("🎙️ يعمل بدون إنترنت ✅");}).catch(function(){toast("اضغط مرة ثانية");});
+    }else{
+      loadFromNetwork(url,key);
+    }
+  }).catch(function(){loadFromNetwork(url,key);});
+}
+function loadFromNetwork(url,key){
+  window.__audio=new Audio();
+  window.__audio.src=url;
+  window.__audio.oncanplay=function(){
+    window.__audio.play().then(function(){
+      toast("🎙️ جاري الاستماع");
+      cacheAudio(url,key);
+    }).catch(function(){toast("اضغط زر الاستماع مرة ثانية");});
+  };
+  window.__audio.onerror=function(){toast("تعذّر التحميل - تحقق من الإنترنت");};
+  window.__audio.onended=function(){toast("✓ انتهى");};
+}
+function cacheAudio(url,key){
+  fetch(url).then(function(r){return r.blob();}).then(function(blob){
+    var req=indexedDB.open("tq-audio",1);
+    req.onupgradeneeded=function(e){e.target.result.createObjectStore("audio");};
+    req.onsuccess=function(e){
+      var db=e.target.result;
+      var tx=db.transaction("audio","readwrite");
+      tx.objectStore("audio").put(blob,key);
+    };
+  }).catch(function(){});
+}
+function getCachedAudio(key){
+  return new Promise(function(resolve,reject){
+    var req=indexedDB.open("tq-audio",1);
+    req.onupgradeneeded=function(e){e.target.result.createObjectStore("audio");};
+    req.onsuccess=function(e){
+      var db=e.target.result;
+      var tx=db.transaction("audio","readonly");
+      var rq=tx.objectStore("audio").get(key);
+      rq.onsuccess=function(){resolve(rq.result);};
+      rq.onerror=function(){reject();};
+    };
+    req.onerror=function(){reject();};
+  });
 }
 function checkBookmark(){
   var bm=JSON.parse(localStorage.getItem("tq-bookmark")||"null");
