@@ -22,6 +22,7 @@
         <button class="nav-item" data-view="adhkar"><span>✧</span> الأذكار</button>
         <button class="nav-item" data-view="tasbih"><span>◉</span> المسبحة</button>
         <button class="nav-item" data-view="quran"><span>۞</span> القرآن الكريم</button>
+        <button class="nav-item" data-view="listen"><span>🎧</span> القرآن بالاستماع</button>
         <button class="nav-item" data-view="dua"><span>🤲</span> مكتبة الأدعية</button>
       </nav>
       <div class="sidebar-bottom">
@@ -61,6 +62,7 @@
           <button class="feature-card green-card" data-view="adhkar"><span class="feature-icon">✧</span><span class="feature-title">الأذكار</span><span class="feature-desc">صباحك ومساءك… حصنٌ وطمأنينة</span><span class="card-arrow">←</span></button>
           <button class="feature-card gold-card" data-view="tasbih"><span class="feature-icon">◉</span><span class="feature-title">المسبحة</span><span class="feature-desc">لحظات ذكر، على مهل</span><span class="card-arrow">←</span></button>
           <button class="feature-card dark-card" data-view="quran"><span class="feature-icon">۞</span><span class="feature-title">القرآن الكريم</span><span class="feature-desc">تلاوة وتفسير واستماع</span><span class="card-arrow">←</span></button>
+          <button class="nav-item" data-view="listen"><span>🎧</span> القرآن بالاستماع</button>
           <button class="feature-card leaf-card" data-view="dua"><span class="feature-icon">🤲</span><span class="feature-title">مكتبة الأدعية</span><span class="feature-desc">أدعية لكل حال</span><span class="card-arrow">←</span></button>
         </div>
 
@@ -130,8 +132,27 @@
         </div>
       </section>
 
+           <section class="view" id="listen">
+        <div class="page-intro"><span class="eyebrow">استمع بتدبّر</span><h1>🎧 القرآن بالاستماع</h1><p>اختاري السورة والقارئ، واستمعي لها كاملة.</p></div>
+        <div class="reciter-pick">
+          <button class="reciter-btn active" data-r="maher">🎙️ ماهر المعيقلي</button>
+          <button class="reciter-btn" data-r="yasser">🎙️ ياسر الدوسري</button>
+        </div>
+        <div class="listen-controls" id="listenControls" hidden>
+          <div class="now-playing" id="nowPlaying">—</div>
+          <div class="listen-progress" id="listenProgress">الآية ٠ من ٠</div>
+          <div class="listen-btns">
+            <button class="soft-btn" id="listenPrev">⏮ السابقة</button>
+            <button class="soft-btn" id="listenPlayPause">⏸ إيقاف مؤقت</button>
+            <button class="soft-btn" id="listenNext">التالية ⏭</button>
+            <button class="soft-btn" id="listenStop">⏹ إيقاف</button>
+          </div>
+        </div>
+        <input type="text" id="listenSearch" placeholder="ابحث عن اسم السورة...">
+        <div class="surah-grid" id="listenList">جاري التحميل...</div>
+      </section>
       <section class="view" id="dua">
-        <div class="page-intro"><span class="eyebrow">لكل حال دعاء</span><h1>🤲 مكتبة الأدعية</h1></div>
+   <div class="page-intro"><span class="eyebrow">لكل حال دعاء</span><h1>🤲 مكتبة الأدعية</h1></div>
         <div class="dua-tabs" id="duaTabs"></div>
         <div class="duaa-list" id="duaList"></div>
       </section>
@@ -174,3 +195,13 @@
 <script src="tareeq.js?v=6"></script>
 </body>
 </html>
+.bismala{display:none}
+.ayah-num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--green-d);color:var(--gold);font-size:13px;font-weight:700;margin:0 6px;vertical-align:middle;border:1.5px solid var(--gold)}
+.reciter-pick{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+.reciter-btn{background:var(--paper);border:1px solid var(--line);color:var(--muted);padding:12px 20px;border-radius:14px;cursor:pointer;font-family:inherit;font-size:15px;transition:.2s;flex:1;min-width:140px}
+.reciter-btn.active{background:linear-gradient(135deg,var(--green),var(--green-d));color:#fff;border-color:var(--green)}
+.listen-controls{background:var(--paper);border:1px solid var(--gold);border-radius:20px;padding:22px;margin-bottom:20px;text-align:center}
+.now-playing{font-family:'Amiri',serif;font-size:24px;color:var(--gold);margin-bottom:8px}
+.listen-progress{color:var(--muted);font-size:14px;margin-bottom:16px}
+.listen-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#listenSearch{width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-family:inherit;margin-bottom:18px}
