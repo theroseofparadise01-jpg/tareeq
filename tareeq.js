@@ -7,6 +7,7 @@ var $$=function(s){return document.querySelectorAll(s);};
 var AR=function(n){return String(n).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d];});};
 var QAPI="https://api.alquran.cloud/v1";
 var TWO_DAYS=2*86400000;
+var currentSurah=0;
 
 function toast(m){var t=$("#toast");if(!t)return;t.textContent=m;t.classList.add("show");clearTimeout(window.__tt);window.__tt=setTimeout(function(){t.classList.remove("show");},2500);}
 function buzz(v){try{navigator.vibrate&&navigator.vibrate(v);}catch(e){}}
@@ -187,7 +188,7 @@ function initTasbih(){
   var p=$("#tasbihPhrase");if(p)p.textContent=phrases[pi];
 }
 
-/* ── القرآن (مصحح) ── */
+/* ── القرآن (مصحح - الصوت من everyayah) ── */
 function loadSurahs(){
   if(surahs.length){drawSurahList(surahs);return;}
   var el=$("#surahList");if(!el)return;
@@ -211,12 +212,17 @@ function initQuran(){
   var sb=$("#surahSearch");
   if(sb)sb.addEventListener("input",function(e){var q=e.target.value.trim();drawSurahList(!q?surahs:surahs.filter(function(s){return s.name.indexOf(q)!==-1;}));});
   var bb=$("#backToSurahs");if(bb)bb.onclick=function(){$("#surahReader").style.display="none";$("#quranMainView").style.display="block";checkBookmark();};
-  var cm=$("#closeAyahModal");if(cm)cm.onclick=function(){$("#ayahModal").style.display="none";if(window.__audio){window.__audio.pause();}};
+  var cm=$("#closeAyahModal");if(cm)cm.onclick=closeAyahModal;
   var pb=$("#playAyahBtn");if(pb)pb.onclick=playAyah;
-  var st=$("#stopAyahBtn");if(st)st.onclick=function(){if(window.__audio){window.__audio.pause();toast("⏹ متوقف");}};
+  var st=$("#stopAyahBtn");if(st)st.onclick=function(){if(window.__audio){window.__audio.pause();window.__audio=null;}toast("⏹ متوقف");};
   checkBookmark();
 }
+function closeAyahModal(){
+  $("#ayahModal").style.display="none";
+  if(window.__audio){window.__audio.pause();window.__audio=null;}
+}
 function openSurah(n){
+  currentSurah=n;
   var s=surahs.find(function(x){return x.number===n;});if(!s)return;
   $("#quranMainView").style.display="none";$("#surahReader").style.display="block";
   $("#surahTitle").textContent=s.name;
@@ -226,7 +232,7 @@ function openSurah(n){
     var td=j.data[0].ayahs,tf=j.data[1].ayahs;
     $("#surahText").innerHTML=td.map(function(a,i){
       var tafsir=tf[i]?tf[i].text:"التفسير غير متوفر.";
-      return '<span class="ayah" data-global="'+a.number+'" data-ayah="'+a.numberInSurah+'" data-text="'+a.text.replace(/"/g,'&quot;')+'" data-tafsir="'+tafsir.replace(/"/g,'&quot;')+'" onclick="showAyahModal(this)">'+a.text+' </span>';
+      return '<span class="ayah" data-ayah="'+a.numberInSurah+'" data-tafsir="'+tafsir.replace(/"/g,'&quot;')+'" onclick="showAyahModal(this)">'+a.text+' </span>';
     }).join("");
     localStorage.setItem("tq-read","1");
   }).catch(function(){$("#surahText").innerHTML='<div class="empty-state">تعذّر التحميل، تأكد من الإنترنت.</div>';});
@@ -237,21 +243,34 @@ window.showAyahModal=function(el){
   $("#modalTafsirText").textContent=el.dataset.tafsir||"التفسير غير متوفر.";
   $("#ayahModal").style.display="flex";
   $("#modalBookmarkBtn").onclick=function(){
-    localStorage.setItem("tq-bookmark",JSON.stringify({surah:el.closest("#surahText").querySelector(".ayah").dataset.surah||"",ayah:el.dataset.ayah}));
-    toast("🔖 تم الحفظ");$("#ayahModal").style.display="none";
+    localStorage.setItem("tq-bookmark",JSON.stringify({surah:currentSurah,ayah:el.dataset.ayah}));
+    toast("🔖 تم الحفظ");closeAyahModal();
   };
 };
 window.setAyahColor=function(color){
   var el=window.__lastAyah;if(!el){toast("افتح آية أولاً");return;}
-  el.style.background=color||"";el.style.padding="2px 4px";el.style.borderRadius="4px";
-  $("#ayahModal").style.display="none";toast(color?"🎨 تم التلوين":"أُزيل اللون");
+  el.style.background=color||"";
+  el.style.color=color?"#0a0f0d":"";
+  el.style.padding="2px 6px";
+  el.style.borderRadius="6px";
+  closeAyahModal();
+  toast(color?"🎨 تم التلوين":"أُزيل اللون");
 };
 function playAyah(){
   var el=window.__lastAyah;if(!el){toast("افتح آية أولاً");return;}
-  if(!window.__audio)window.__audio=new Audio();
+  if(window.__audio){window.__audio.pause();}
   var rec=$("#reciterSelect").value;
-  window.__audio.src="https://cdn.islamic.network/quran/audio/128/"+rec+"/"+el.dataset.global+".mp3";
-  window.__audio.play().then(function(){toast("🎙️ جاري الاستماع");}).catch(function(){toast("تعذّر التشغيل");});
+  var surahNum=String(currentSurah).padStart(3,"0");
+  var ayahNum=String(el.dataset.ayah).padStart(3,"0");
+  var url="";
+  if(rec==="maher"){
+    url="https://everyayah.com/data/Maher_AlMuaiqly_128kbps/"+surahNum+ayahNum+".mp3";
+  }else{
+    url="https://everyayah.com/data/Yasser_Ad-Dossari_128kbps/"+surahNum+ayahNum+".mp3";
+  }
+  window.__audio=new Audio(url);
+  window.__audio.play().then(function(){toast("🎙️ جاري الاستماع");}).catch(function(){toast("تعذّر التشغيل - تحقق من الإنترنت");});
+  window.__audio.onended=function(){toast("✓ انتهى الاستماع");};
 }
 function checkBookmark(){
   var bm=JSON.parse(localStorage.getItem("tq-bookmark")||"null");
