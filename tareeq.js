@@ -98,6 +98,15 @@ var DUA_LIB={
  "للشفاء":[["دعاء الشفاء","أَذْهِبِ الْبَأْسَ رَبَّ النَّاسِ، اشْفِ أَنْتَ الشَّافِي، لَا شِفَاءَ إِلَّا شِفَاؤُكَ","متفق عليه"]]
 };
 
+  /* ── أذكار اليوم (كل يومين) ── */
+var ZIKR_SETS=[
+ [["أَسْتَغْفِرُ اللَّهَ",100],["سُبْحَانَ اللَّهِ",100],["الْحَمْدُ لِلَّهِ",100],["لَا إِلَهَ إِلَّا اللَّهُ",100]],
+ [["سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",100],["سُبْحَانَ اللَّهِ الْعَظِيمِ",100],["لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",100],["أَسْتَغْفِرُ اللَّهَ",100]],
+ [["الْحَمْدُ لِلَّهِ",33],["سُبْحَانَ اللَّهِ",33],["اللَّهُ أَكْبَرُ",34],["لَا إِلَهَ إِلَّا اللَّهُ",100]],
+ [["أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ",100],["اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ",100],["لَا إِلَهَ إِلَّا اللَّهُ",100],["سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",100]],
+ [["سُبْحَانَ اللَّهِ",100],["الْحَمْدُ لِلَّهِ",100],["اللَّهُ أَكْبَرُ",100],["لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ",100]],
+ [["أَسْتَغْفِرُ اللَّهَ",33],["سُبْحَانَ اللَّهِ",33],["الْحَمْدُ لِلَّهِ",33],["لَا إِلَهَ إِلَّا اللَّهُ",33]]
+];
 /* ── الأسئلة التأملية (كل يومين) ── */
 var REFLECTIONS=["لو كان يومك الأخير، شن تسوي؟","شن الشيء اللي لو عملته اليوم، راح يفرّحك يوم القيامة؟","لو ملاك كتب اسمك في قائمة أهل الجنة، شن أول شي تسوي؟","شن الذنب اللي تستحي تلتقي الله فيه؟ اتركه اليوم.","لو صلاتك آخر صلاة، كيف راح تصلّيها؟","شن النعمة اللي نسيتها اليوم؟ قل: الحمد لله.","لو قدر ترجّع يوم، شن تصلح؟ ابدأ من الحين.","شن اللي يخلي قلبك حيّ؟ داوم عليه.","لو كل ذكر = شجرة في جنتك، كم شجرة زرعت اليوم؟","شن الشيء اللي يؤخّرك عن الله؟ اقطعه اليوم.","لو دعوت دعوة واحدة مستجابة، شن تطلب؟","هل سامحت اللي أذاك؟ الراحة في العفو.","شن وِردك اللي ما تقدر تفوّته؟ داوم عليه.","لو الدنيا ساعة، كيف تبي تقضيها؟","شن العمل اللي لو ماتّ عليه، يشفع لك؟"];
 
@@ -274,6 +283,23 @@ function renderDua(){
 }
 function showDua(k){var list=$("#duaList");list.innerHTML=(DUA_LIB[k]||[]).map(function(x){return '<article class="duaa-card"><h3>'+x[0]+'</h3><p class="duaa-text">'+x[1]+'</p><div class="duaa-source">'+x[2]+'</div></article>';}).join("");}
 
+  function buildZikrCard(){
+  var pair=Math.floor(Date.now()/TWO_DAYS);
+  var set=ZIKR_SETS[pair%ZIKR_SETS.length];
+  var card=document.createElement("div");
+  card.className="zad-card";card.id="zikrCard";
+  card.innerHTML='<h2>📿 أذكار اليوم</h2><div class="zikr-grid">'+
+    set.map(function(z,i){
+      return '<button class="zikr-btn" data-i="'+i+'" data-max="'+z[1]+'"><span class="zikr-text">'+z[0]+'</span><span class="zikr-count">٠ / '+AR(z[1])+'</span></button>';
+    }).join("")+'</div>';
+  setTimeout(function(){
+    card.querySelectorAll(".zikr-btn").forEach(function(btn){
+      var c=0,mx=parseInt(btn.dataset.max),dc=btn.querySelector(".zikr-count");
+      btn.onclick=function(){if(c>=mx)return;c++;dc.textContent=AR(c)+" / "+AR(mx);buzz(15);if(c===mx){btn.classList.add("done");toast("✓ أتممت");}};
+    });
+  },50);
+  return card;
+}
 /* ── بطاقات الرئيسية (كل يومين) ── */
 function buildReflectionCard(){var pair=Math.floor(Date.now()/TWO_DAYS);var q=REFLECTIONS[pair%REFLECTIONS.length];var card=document.createElement("div");card.className="zad-card";card.id="reflectionCard";card.innerHTML='<h2>💭 سؤال يفكّر</h2><div class="reflection-box"><p>'+q+'</p></div>';return card;}
 function buildTadabburCard(){var pair=Math.floor(Date.now()/TWO_DAYS);var t=TADABBUR[pair%TADABBUR.length];var card=document.createElement("div");card.className="zad-card";card.id="tadabburCard";var qs=t.q.map(function(x,i){return '<div class="tadabbur-q"><b>'+(i+1)+'. </b>'+x+'</div>';}).join("");card.innerHTML='<h2>📖 تدبّر آية</h2><div class="tadabbur-ayah">﴿ '+t.ayah+' ﴾ <span class="ma-ref">['+t.ref+']</span></div><div class="tadabbur-questions">'+qs+'</div>';return card;}
@@ -293,7 +319,10 @@ function buildHome(){
   var home=$("#home");if(!home)return;
   var anchor=home.querySelector(".daily-quote");
   if(!$("#reflectionCard")){var rc=buildReflectionCard();if(anchor)anchor.insertAdjacentElement("beforebegin",rc);else home.appendChild(rc);}
-  if(!$("#tadabburCard")){var tc=buildTadabburCard();var rc2=$("#reflectionCard");if(rc2)rc2.insertAdjacentElement("afterend",tc);else home.appendChild(tc);}
+  if(!$("#zikrCard")){
+    var zc=buildZikrCard();
+    var rc3=$("#reflectionCard");if(rc3)rc3.insertAdjacentElement("afterend",zc);else home.appendChild(zc);
+  }                 if(!$("#tadabburCard")){var tc=buildTadabburCard();var rc2=$("#reflectionCard");if(rc2)rc2.insertAdjacentElement("afterend",tc);else home.appendChild(tc);}
   checkEvent();
 }
 
@@ -303,10 +332,18 @@ function init(){
   loadSurahs();
   var tt=$("#themeToggle"),ttop=$("#themeTop");
   if(tt)tt.onclick=function(){document.body.classList.toggle("light");localStorage.setItem("tq-light",document.body.classList.contains("light"));};
-  if(ttop)ttop.onclick=function(){document.body.classList.toggle("light");localStorage.setItem("tq-light",document.body.classList.contains("light"));};
+  if(!$("#tadabburCard")){var tc=buildTadabburCard();var rc2=$("#zikrCard")||$("#reflectionCard");if(rc2)rc2.insertAdjacentElement("afterend",tc);else home.appendChild(tc);}
   if(localStorage.getItem("tq-light")==="true")document.body.classList.add("light");
   var td=$("#todayDate");if(td)td.textContent=new Intl.DateTimeFormat("ar",{weekday:"long",day:"numeric",month:"long"}).format(new Date());
   console.log("✅ طريقي إلى الجنة شغال");
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
+.zikr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.zikr-btn{background:var(--green-d);border:1px solid var(--gold);border-radius:16px;padding:18px 12px;cursor:pointer;color:var(--ink);font-family:inherit;display:flex;flex-direction:column;gap:8px;align-items:center;transition:.2s;min-height:110px}
+.zikr-btn:hover{transform:translateY(-3px);border-color:var(--green-l)}
+.zikr-btn.done{background:linear-gradient(135deg,var(--green),var(--green-d));border-color:var(--green-l)}
+.zikr-text{font-family:'Amiri',serif;font-size:17px;line-height:1.6;color:var(--gold)}
+.zikr-btn.done .zikr-text{color:#fff}
+.zikr-count{font-size:13px;color:var(--muted);font-weight:700}
+.zikr-btn.done .zikr-count{color:var(--green-l)}
