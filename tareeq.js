@@ -187,7 +187,7 @@ function initTasbih(){
   var p=$("#tasbihPhrase");if(p)p.textContent=phrases[pi];
 }
 
-/* ── القرآن ── */
+/* ── القرآن (مصحح) ── */
 function loadSurahs(){
   if(surahs.length){drawSurahList(surahs);return;}
   var el=$("#surahList");if(!el)return;
@@ -222,9 +222,11 @@ function openSurah(n){
   $("#surahTitle").textContent=s.name;
   $("#surahText").innerHTML='<div class="empty-state">جاري التحميل...</div>';
   fetch(QAPI+"/surah/"+n+"/editions/quran-uthmani,ar.muyassar?t="+Date.now()).then(function(r){return r.json();}).then(function(j){
+    if(!j||!j.data||j.data.length<2){$("#surahText").innerHTML='<div class="empty-state">تعذّر تحميل التفسير.</div>';return;}
     var td=j.data[0].ayahs,tf=j.data[1].ayahs;
     $("#surahText").innerHTML=td.map(function(a,i){
-      return '<span class="ayah" data-global="'+a.number+'" data-ayah="'+a.numberInSurah+'" data-text="'+a.text.replace(/"/g,'&quot;')+'" data-tafsir="'+(tf[i]?tf[i].text:"").replace(/"/g,'&quot;')+'" onclick="showAyahModal(this)">'+a.text+' </span>';
+      var tafsir=tf[i]?tf[i].text:"التفسير غير متوفر.";
+      return '<span class="ayah" data-global="'+a.number+'" data-ayah="'+a.numberInSurah+'" data-text="'+a.text.replace(/"/g,'&quot;')+'" data-tafsir="'+tafsir.replace(/"/g,'&quot;')+'" onclick="showAyahModal(this)">'+a.text+' </span>';
     }).join("");
     localStorage.setItem("tq-read","1");
   }).catch(function(){$("#surahText").innerHTML='<div class="empty-state">تعذّر التحميل، تأكد من الإنترنت.</div>';});
@@ -232,7 +234,7 @@ function openSurah(n){
 window.showAyahModal=function(el){
   window.__lastAyah=el;
   $("#modalAyahTitle").textContent="الآية "+AR(el.dataset.ayah);
-  $("#modalTafsirText").textContent=el.dataset.tafsir||"—";
+  $("#modalTafsirText").textContent=el.dataset.tafsir||"التفسير غير متوفر.";
   $("#ayahModal").hidden=false;
   $("#modalBookmarkBtn").onclick=function(){
     localStorage.setItem("tq-bookmark",JSON.stringify({surah:el.closest("#surahText").querySelector(".ayah").dataset.surah||"",ayah:el.dataset.ayah}));
