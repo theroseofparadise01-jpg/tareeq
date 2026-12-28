@@ -337,14 +337,13 @@ function init(){
   console.log("✅ طريقي إلى الجنة شغال");
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+
 /* ═══ زر تثبيت التطبيق الذكي لـ طريقي إلى الجنة ═══ */
 (function() {
-  // إنشاء الزر
   var installBtn = document.createElement('button');
   installBtn.id = 'pwa-install-btn';
   installBtn.innerHTML = '<span>📲</span> <b>ثبت طريقي كتطبيق</b>';
   
-  // تنسيق الزر
   Object.assign(installBtn.style, {
     position: 'fixed', bottom: '20px', left: '20px', zIndex: '9999',
     background: 'linear-gradient(135deg, #0d3b2e, #1a5c48)', color: '#fff',
@@ -354,11 +353,9 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     alignItems: 'center', gap: '8px', transition: 'transform 0.2s'
   });
 
-  // تأثيرات بصرية
   installBtn.onmouseover = function() { this.style.transform = 'translateY(-2px)'; };
   installBtn.onmouseout = function() { this.style.transform = 'translateY(0)'; };
 
-  // دالة لاكتشاف نوع الجهاز
   function isIOS() {
     return /iPad|iPhone|iPod/.test(navigator.userAgent) || 
            (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -366,24 +363,19 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 
   var deferredPrompt;
   
-  // إظهار الزر دائماً عند تحميل الصفحة
   window.addEventListener('load', function() {
     document.body.appendChild(installBtn);
   });
 
-  // الاستماع لحدث التثبيت (للأندرويد والكمبيوتر)
   window.addEventListener('beforeinstallprompt', function(e) {
     e.preventDefault();
     deferredPrompt = e;
   });
 
-  // عند الضغط على الزر
   installBtn.onclick = function() {
     if (isIOS()) {
-      // 🔴 لو آيفون: تظهر التعليمات اليدوية
       alert('لتثبيت طريقي على الآيفون:\n\n1️⃣ اضغطي على زر المشاركة ⬆️ في الأسفل\n2️⃣ اختاري "إضافة إلى الشاشة الرئيسية"\n3️⃣ اضغطي "إضافة" في الأعلى');
     } else if (deferredPrompt) {
-      // 🟢 لو أندرويد/كمبيوتر: يفتح نافذة التثبيت الرسمية
       deferredPrompt.prompt();
       deferredPrompt.userChoice.then(function(choiceResult) {
         if (choiceResult.outcome === 'accepted') {
@@ -393,12 +385,10 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
         installBtn.style.display = 'none';
       });
     } else {
-      // 🟡 لو أندرويد لكن المتصفح لا يدعم التثبيت المباشر
       alert('لتثبيت طريقي:\nاضغطي على النقاط الثلاث ⋮ في المتصفح ثم اختاري "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية"');
     }
   };
 
-  // إخفاء الزر بعد التثبيت الناجح
   window.addEventListener('appinstalled', function() {
     installBtn.style.display = 'none';
     deferredPrompt = null;
