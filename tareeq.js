@@ -338,21 +338,6 @@ function init(){
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 
-/* ═══ زر تثبيت التطبيق الذكي لـ طريقي إلى الجنة ═══ */
-(function() {
-  var installBtn = document.createElement('button');
-  installBtn.id = 'pwa-install-btn';
-  installBtn.innerHTML = '<span>📲</span> <b>ثبت طريقي كتطبيق</b>';
-  
-  Object.assign(installBtn.style, {
-    position: 'fixed', bottom: '20px', left: '20px', zIndex: '9999',
-    background: 'linear-gradient(135deg, #0d3b2e, #1a5c48)', color: '#fff',
-    border: 'none', borderRadius: '50px', padding: '12px 24px',
-    fontSize: '14px', fontFamily: 'inherit', cursor: 'pointer',
-    boxShadow: '0 4px 15px rgba(13, 59, 46, 0.4)', display: 'flex',
-    alignItems: 'center', gap: '8px', transition: 'transform 0.2s'
-  });
-
   installBtn.onmouseover = function() { this.style.transform = 'translateY(-2px)'; };
   installBtn.onmouseout = function() { this.style.transform = 'translateY(0)'; };
 
