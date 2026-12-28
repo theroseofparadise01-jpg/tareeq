@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://theroseofparadise01-jpg.github.io/tareeq/sitemap.xml
