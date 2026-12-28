@@ -404,4 +404,3 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     deferredPrompt = null;
   });
 })();
-})();
