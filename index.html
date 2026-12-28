@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   
   <!-- ═══ تحسينات البحث (SEO) ═══ -->
-  <title>طريقي | رفيق القرآن والذكر - أذكار، قبلة، ومواقيت الصلاة</title>
-  <meta name="description" content="تطبيق طريقي الإسلامي المجاني: أذكار الصباح والمساء، القرآن الكريم، المسبحة الإلكترونية، مواقيت الصلاة، واتجاه القبلة. رفيقك اليومي للطمأنينة والعبادة.">
-  <meta name="keywords" content="طريقي, تطبيق إسلامي, أذكار الصباح, أذكار المساء, القرآن الكريم, مواقيت الصلاة, القبلة, تسبيح, ذكر, طمأنينة">
-  <meta name="author" content="طريقي">
+  <title>طريقي إلى الجنة | رفيق القرآن والذكر - أذكار، قبلة، ومواقيت الصلاة</title>
+  <meta name="description" content="تطبيق طريقي إلى الجنة الإسلامي المجاني: أذكار الصباح والمساء، القرآن الكريم، المسبحة الإلكترونية، مواقيت الصلاة، واتجاه القبلة. رفيقك اليومي للطمأنينة والعبادة.">
+  <meta name="keywords" content="طريقي إلى الجنة, تطبيق إسلامي, أذكار الصباح, أذكار المساء, القرآن الكريم, مواقيت الصلاة, القبلة, تسبيح, ذكر, طمأنينة">
+  <meta name="author" content="طريقي إلى الجنة">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://theroseofparadise01-jpg.github.io/tareeq/">
 
   <!-- ═══ مشاركة أفضل في السوشيال ميديا ═══ -->
-  <meta property="og:title" content="طريقي | رفيق القرآن والذكر">
-  <meta property="og:description" content="رفيقك الهادئ للقرآن والذكر، خطوة صغيرة كل يوم تقرّبك من الطمأنينة.">
+  <meta property="og:title" content="طريقي إلى الجنة | رفيق القرآن والذكر">
+  <meta property="og:description" content="رفيقك الهادئ للقرآن والذكر، خطوة صغيرة كل يوم تقرّبك من الطمأنينة والجنة.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://theroseofparadise01-jpg.github.io/tareeq/">
   <meta property="og:image" content="https://theroseofparadise01-jpg.github.io/tareeq/icon-512.png">
@@ -33,15 +33,14 @@
   
   <link rel="stylesheet" href="styles.css">
 </head>
-</head>
 <body>
   <div class="app-shell">
     <aside class="sidebar">
-      <a class="brand" href="#home">
+      <a class="brand" href="#home" aria-label="طريقي إلى الجنة - الرئيسية">
         <span class="brand-mark">ط</span>
         <span><strong>طريقي إلى الجنة</strong></span>
       </a>
-      <nav class="side-nav">
+      <nav class="side-nav" aria-label="التنقل الرئيسي">
         <button class="nav-item active" data-view="home"><span>⌂</span> الرئيسية</button>
         <button class="nav-item" data-view="adhkar"><span>✧</span> الأذكار</button>
         <button class="nav-item" data-view="tasbih"><span>◉</span> المسبحة</button>
@@ -51,16 +50,16 @@
       </nav>
       <div class="sidebar-bottom">
         <div class="verse-mini">﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾<small>الرعد · ٢٨</small></div>
-        <button class="theme-toggle" id="themeToggle">◐ <span>تغيير المظهر</span></button>
+        <button class="theme-toggle" id="themeToggle" aria-label="تغيير المظهر">◐ <span>تغيير المظهر</span></button>
       </div>
     </aside>
 
     <main class="main">
       <header class="topbar">
-        <button class="mobile-brand" data-view="home"><span class="brand-mark">ط</span><strong>طريقي</strong></button>
+        <button class="mobile-brand" data-view="home" aria-label="الرئيسية"><span class="brand-mark">ط</span><strong>طريقي</strong></button>
         <div class="topbar-note">خطوة صغيرة… إلى جنة أكبر</div>
         <div class="top-actions">
-          <button class="icon-btn" id="themeTop" title="المظهر">◐</button>
+          <button class="icon-btn" id="themeTop" title="المظهر" aria-label="تغيير المظهر">◐</button>
         </div>
       </header>
 
@@ -107,7 +106,7 @@
         <div class="tasbih-panel">
           <div class="tasbih-phrase" id="tasbihPhrase">سُبْحَانَ اللَّهِ</div>
           <div class="counter" id="counter">٠٠</div>
-          <button class="bead-button" id="countBtn"><span>سبّح</span><small>اضغط هنا</small></button>
+          <button class="bead-button" id="countBtn" aria-label="سبّح"><span>سبّح</span><small>اضغط هنا</small></button>
           <div class="tasbih-controls">
             <button class="soft-btn" id="resetCount">إعادة ↺</button>
             <button class="soft-btn" id="nextPhrase">تغيير ⇄</button>
@@ -122,7 +121,7 @@
             <span id="bookmarkText"></span>
             <button class="soft-btn" id="resumeBookmarkBtn">متابعة ←</button>
           </div>
-          <input type="text" id="surahSearch" placeholder="ابحث عن اسم السورة...">
+          <input type="text" id="surahSearch" placeholder="ابحث عن اسم السورة..." aria-label="بحث عن سورة">
           <div class="surah-grid" id="surahList">جاري التحميل...</div>
         </div>
         <div id="surahReader" hidden>
@@ -133,11 +132,11 @@
           </div>
           <article class="dhikr-card"><div id="surahText"></div></article>
         </div>
-        <div id="ayahModal" style="display:none;">
+        <div id="ayahModal" style="display:none;" role="dialog" aria-modal="true">
           <div class="modal-box">
-            <div class="modal-head"><strong id="modalAyahTitle"></strong><button id="closeAyahModal">✕</button></div>
+            <div class="modal-head"><strong id="modalAyahTitle"></strong><button id="closeAyahModal" aria-label="إغلاق">✕</button></div>
             <div class="audio-row">
-              <select id="reciterSelect">
+              <select id="reciterSelect" aria-label="اختر القارئ">
                 <option value="maher">🎙️ ماهر المعيقلي</option>
                 <option value="yasser">🎙️ ياسر الدوسري</option>
               </select>
@@ -172,7 +171,7 @@
             <button class="soft-btn" id="listenStop">⏹ إيقاف</button>
           </div>
         </div>
-        <input type="text" id="listenSearch" placeholder="ابحث عن اسم السورة...">
+        <input type="text" id="listenSearch" placeholder="ابحث عن اسم السورة..." aria-label="بحث عن سورة للاستماع">
         <div class="surah-grid" id="listenList">جاري التحميل...</div>
       </section>
 
@@ -208,14 +207,14 @@
     </main>
   </div>
 
-  <nav class="mobile-nav">
+  <nav class="mobile-nav" aria-label="التنقل السفلي">
     <button class="active" data-view="home"><span>⌂</span>الرئيسية</button>
     <button data-view="adhkar"><span>✧</span>الأذكار</button>
     <button data-view="tasbih"><span>◉</span>المسبحة</button>
     <button data-view="quran"><span>۞</span>القرآن</button>
     <button data-view="dua"><span>🤲</span>أدعية</button>
   </nav>
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="status"></div>
 
 <script src="tareeq.js?v=6"></script>
 </body>
