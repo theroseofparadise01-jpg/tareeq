@@ -325,10 +325,49 @@ function buildHome(){
   checkEvent();
 }
 
+/* ═══ نظام الإشعارات (Notifications) ═══ */
+function requestNotifPermission(){
+  if('Notification' in window && Notification.permission==='default'){
+    Notification.requestPermission().then(function(p){
+      if(p==='granted'){toast("✅ تم تفعيل التنبيهات");scheduleNotifs();}
+      else{toast("تم رفض التنبيهات");}
+    });
+  }else if('Notification' in window && Notification.permission==='granted'){
+    toast("✅ التنبيهات مفعّلة");scheduleNotifs();
+  }else{
+    toast("⚠️ التنبيهات مرفوضة من إعدادات المتصفح");
+  }
+}
+
+function msUntil(h,m){
+  var now=new Date(),target=new Date();
+  target.setHours(h,m,0,0);
+  if(target<now)target.setDate(target.getDate()+1);
+  return target-now;
+}
+
+function scheduleNotifs(){
+  if(!('Notification' in window)||Notification.permission!=='granted')return;
+  setTimeout(function(){new Notification("☀️ أذكار الصباح",{body:"ابدأ يومك بذكر الله",icon:"icon-192.png",badge:"icon-192.png"});},msUntil(6,0));
+  setTimeout(function(){new Notification("🌙 أذكار المساء",{body:"حصّن نفسك بذكر الله",icon:"icon-192.png",badge:"icon-192.png"});},msUntil(18,0));
+  setTimeout(function(){new Notification("📖 آية اليوم",{body:"تدبّر آية من كتاب الله",icon:"icon-192.png",badge:"icon-192.png"});},msUntil(8,0));
+  setTimeout(function(){new Notification("💌 رسالة لقلبك",{body:"كلمة تلامس قلبك",icon:"icon-192.png",badge:"icon-192.png"});},msUntil(12,0));
+  setTimeout(function(){new Notification("📿 وردك اليومي",{body:"لا تنسَ وِردك من الذكر",icon:"icon-192.png",badge:"icon-192.png"});},msUntil(21,0));
+  var now=new Date(),day=now.getDate();
+  if(day>=13&&day<=15){
+    setTimeout(function(){new Notification("🌕 الأيام البيض",{body:"اليوم من الأيام البيض — صيامه كصيام الدهر",icon:"icon-192.png",badge:"icon-192.png"});},msUntil(7,0));
+  }
+}
+
 /* ── التهيئة ── */
 function init(){
   initAdhkar();initTasbih();initQuran();initListen();buildHome();setDailyQuote();
   loadSurahs();
+  
+  // تفعيل زر الإشعارات إذا وجد
+  var nb=$("#notifyBtn");
+  if(nb)nb.onclick=requestNotifPermission;
+
   var tt=$("#themeToggle"),ttop=$("#themeTop");
   if(tt)tt.onclick=function(){document.body.classList.toggle("light");localStorage.setItem("tq-light",document.body.classList.contains("light"));};
   if(ttop)ttop.onclick=function(){document.body.classList.toggle("light");localStorage.setItem("tq-light",document.body.classList.contains("light"));};
@@ -337,45 +376,4 @@ function init(){
   console.log("✅ طريقي إلى الجنة شغال");
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
-
-  installBtn.onmouseover = function() { this.style.transform = 'translateY(-2px)'; };
-  installBtn.onmouseout = function() { this.style.transform = 'translateY(0)'; };
-
-  function isIOS() {
-    return /iPad|iPhone|iPod/.test(navigator.userAgent) || 
-           (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  }
-
-  var deferredPrompt;
-  
-  window.addEventListener('load', function() {
-    document.body.appendChild(installBtn);
-  });
-
-  window.addEventListener('beforeinstallprompt', function(e) {
-    e.preventDefault();
-    deferredPrompt = e;
-  });
-
-  installBtn.onclick = function() {
-    if (isIOS()) {
-      alert('لتثبيت طريقي على الآيفون:\n\n1️⃣ اضغطي على زر المشاركة ⬆️ في الأسفل\n2️⃣ اختاري "إضافة إلى الشاشة الرئيسية"\n3️⃣ اضغطي "إضافة" في الأعلى');
-    } else if (deferredPrompt) {
-      deferredPrompt.prompt();
-      deferredPrompt.userChoice.then(function(choiceResult) {
-        if (choiceResult.outcome === 'accepted') {
-          alert('تم تثبيت طريقي بنجاح! ستجدينه الآن بين تطبيقاتك 🌙');
-        }
-        deferredPrompt = null;
-        installBtn.style.display = 'none';
-      });
-    } else {
-      alert('لتثبيت طريقي:\nاضغطي على النقاط الثلاث ⋮ في المتصفح ثم اختاري "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية"');
-    }
-  };
-
-  window.addEventListener('appinstalled', function() {
-    installBtn.style.display = 'none';
-    deferredPrompt = null;
-  });
 })();
