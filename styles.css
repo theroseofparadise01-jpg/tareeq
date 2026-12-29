@@ -296,3 +296,83 @@ body.light .hero-copy h1,body.light .hero-copy p{color:#fff}
     bottom: 10px !important;
   }
 }
+/* ═══ تحسينات مئناس: أرقام الآيات + الهايلايت + عدّاد الأذكار ═══ */
+
+/* ── أرقام الآيات (دائرة صغيرة واضحة) ── */
+.ayah-num {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 50% !important;
+  background: var(--green-d) !important;
+  color: var(--gold) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  margin: 0 4px !important;
+  vertical-align: middle !important;
+  border: 1.5px solid var(--gold) !important;
+  font-family: 'Amiri', serif !important;
+}
+
+/* ── الهايلايت (تلوين الآيات) ── */
+.ayah.highlighted-yellow {
+  background: #fef08a !important;
+  color: #35465f !important;
+  padding: 2px 6px !important;
+  border-radius: 6px !important;
+  transition: background 0.3s !important;
+}
+.ayah.highlighted-green {
+  background: #d1fae5 !important;
+  color: #35465f !important;
+  padding: 2px 6px !important;
+  border-radius: 6px !important;
+  transition: background 0.3s !important;
+}
+.ayah.highlighted-pink {
+  background: #fce7f3 !important;
+  color: #35465f !important;
+  padding: 2px 6px !important;
+  border-radius: 6px !important;
+  transition: background 0.3s !important;
+}
+
+/* ── عدّاد الأذكار (مربع صغير "٠/١") ── */
+.count-display-box {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: var(--paper) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 8px !important;
+  padding: 4px 10px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: var(--gold) !important;
+  font-family: 'Amiri', serif !important;
+  min-width: 50px !important;
+}
+
+/* ── زر الذكر لما يكمل (يتغير لونه) ── */
+.count-btn.completed {
+  background: linear-gradient(135deg, #d4a5a5, #f0cbd9) !important;
+  color: #3d5575 !important;
+  border-color: #d5aabd !important;
+  transform: scale(0.98) !important;
+}
+
+/* ── في الجوال ── */
+@media(max-width:760px){
+  .ayah-num {
+    width: 24px !important;
+    height: 24px !important;
+    font-size: 11px !important;
+  }
+  .count-display-box {
+    font-size: 12px !important;
+    padding: 3px 8px !important;
+    min-width: 44px !important;
+  }
+}
