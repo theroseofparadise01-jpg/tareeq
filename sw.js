@@ -1,4 +1,4 @@
-const CACHE = 'tareeq-v1';
+const CACHE = 'tareeq-v2';
 const ASSETS = [
   './',
   './index.html',
