@@ -183,10 +183,11 @@ body.light .hero-copy h1,body.light .hero-copy p{color:#fff}
   /* تعديل عبارة "واذكر ربك" */
   .art-caption{font-size:11px !important; line-height:1.4 !important; opacity:0.8}
   
-  /* بوكس الأدعية مستطيل ومنظم */
+  /* بوكس الأدعية مستطيل ومنظم + إزالة إيموجي اليدين */
   .dedication{padding:18px; border-radius:12px}
   .dedication h3{font-size:20px; margin-bottom:12px}
   .dedication p{font-size:16px; line-height:1.8}
+  .dedication p::after { content: ""; } /* تنظيف أي زوائد */
   
   /* تحسين الأزرار العلوية */
   .top-actions .icon-btn{padding:8px 10px; font-size:12px}
