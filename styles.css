@@ -163,15 +163,32 @@ body{font-family:'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--i
 body.light{--bg:#f5f0e1;--cream:#fff;--paper:#faf6ec;--ink:#1a2e26;--muted:#5a6b62;--line:#d8d0b8}
 body.light .hero{background:linear-gradient(135deg,var(--green-d),#1a5c47)}
 body.light .hero-copy h1,body.light .hero-copy p{color:#fff}
+
+/* ═══ تعديلات الجوال والتصميم المستطيل ═══ */
 @media(max-width:760px){
   .app-shell{flex-direction:column}
   .sidebar{display:none}
   .mobile-brand{display:flex}
+  
+  /* شريط تنقل سفلي مستطيل ومنظم */
   .mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--cream);border-top:1px solid var(--line);z-index:100;justify-content:space-around;padding:8px 4px}
   .mobile-nav button{background:transparent;border:0;color:var(--muted);font-family:inherit;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px}
-  .mobile-nav button span{font-size:20px}
+  .mobile-nav button span{font-size:18px} /* أيقونات أصغر */
   .mobile-nav button.active{color:var(--gold)}
+  
   .main{padding:16px 14px 90px}
   .hero{flex-direction:column;padding:26px;text-align:center}
   .hero-copy h1{font-size:26px}
+  
+  /* تعديل عبارة "واذكر ربك" */
+  .art-caption{font-size:11px !important; line-height:1.4 !important; opacity:0.8}
+  
+  /* بوكس الأدعية مستطيل ومنظم */
+  .dedication{padding:18px; border-radius:12px}
+  .dedication h3{font-size:20px; margin-bottom:12px}
+  .dedication p{font-size:16px; line-height:1.8}
+  
+  /* تحسين الأزرار العلوية */
+  .top-actions .icon-btn{padding:8px 10px; font-size:12px}
+  .top-actions .icon-btn span{display:none} /* إخفاء النص والاكتفاء بالأيقونة في الجوال */
 }
