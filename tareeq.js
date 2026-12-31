@@ -377,3 +377,231 @@ function init(){
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
+/* ═══ مواقيت الصلاة + عداد الصلاة (مضاف جديد - معزول) ═══ */
+(function(){
+"use strict";
+
+var $=function(s){return document.querySelector(s);};
+var AR=function(n){return String(n).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d];});};
+var ADHAN="https://api.aladhan.com/v1";
+
+/* ── قائمة المدن الليبية فقط ── */
+var CITIES={
+  "طرابلس":[32.8872,13.1913],
+  "بنغازي":[32.1167,20.0667],
+  "مصراتة":[32.3754,15.0925],
+  "الزاوية":[32.7522,12.7278],
+  "سرت":[31.2089,16.5887],
+  "سبها":[27.0377,14.4283],
+  "البيضاء":[32.7617,21.7556],
+  "الخمس":[32.6486,14.2619],
+  "غريان":[32.1722,13.0194],
+  "زليتن":[32.4672,14.5667],
+  "طبرق":[32.0833,23.9833],
+  "درنة":[32.7667,22.6333],
+  "أجدابيا":[30.7553,20.2263],
+  "المرج":[32.4922,20.8306],
+  "نالوت":[31.8667,10.9833],
+  "غات":[24.9667,10.1833],
+  "الكفرة":[24.1833,23.3000],
+  "مرزق":[25.9167,13.9000],
+  "الجفرة":[27.5000,16.5000],
+  "وادي الشاطئ":[27.6333,13.1833]
+};
+
+var currentCity=localStorage.getItem("tq-city")||"طرابلس";
+var prayerTimes=null;
+var prayerNames={Fajr:"الفجر",Dhuhr:"الظهر",Asr:"العصر",Maghrib:"المغرب",Isha:"العشاء"};
+
+/* ── عداد الصلاة اليومي ── */
+function getTodayPrayers(){
+  var today=new Date().toISOString().slice(0,10);
+  var data=JSON.parse(localStorage.getItem("tq-prayers")||"{}");
+  if(!data[today]){
+    data[today]={Fajr:false,Dhuhr:false,Asr:false,Maghrib:false,Isha:false};
+    localStorage.setItem("tq-prayers",JSON.stringify(data));
+  }
+  return {data:data,today:today};
+}
+
+function renderPrayerCounter(){
+  var container=$("#prayerCounterCard");
+  if(!container)return;
+  var p=getTodayPrayers();
+  var prayers=p.data[p.today];
+  var total=Object.keys(prayers).length;
+  var done=Object.values(prayers).filter(function(v){return v;}).length;
+  
+  container.innerHTML='<h2>🕌 صلوات اليوم</h2>'+
+    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">'+
+    Object.keys(prayers).map(function(k){
+      return '<button class="prayer-check-btn '+(prayers[k]?"done":"")+'" data-p="'+k+'" style="flex:1;min-width:80px;padding:12px;border-radius:12px;border:2px solid '+(prayers[k]?"var(--green)":"var(--line)")+';background:'+(prayers[k]?"var(--green-d)":"var(--paper)")+';color:'+(prayers[k]?"#fff":"var(--ink)")+';cursor:pointer;font-family:inherit;font-size:14px;font-weight:700;transition:.2s;">'+
+        (prayers[k]?"✓ ":"")+prayerNames[k]+
+      '</button>';
+    }).join("")+
+    '</div>'+
+    '<div style="text-align:center;color:var(--muted);font-size:13px;">'+AR(done)+' من '+AR(total)+' صلوات</div>'+
+    (prayerTimes?'<div style="margin-top:12px;padding:10px;background:var(--cream);border-radius:10px;text-align:center;font-size:13px;color:var(--gold);">⏰ الصلاة القادمة: <b>'+getNextPrayer()+'</b></div>':'');
+  
+  container.querySelectorAll(".prayer-check-btn").forEach(function(btn){
+    btn.onclick=function(){
+      var p2=getTodayPrayers();
+      p2.data[p2.today][btn.dataset.p]=!p2.data[p2.today][btn.dataset.p];
+      localStorage.setItem("tq-prayers",JSON.stringify(p2.data));
+      renderPrayerCounter();
+      if(p2.data[p2.today][btn.dataset.p]){
+        if(window.toast)window.toast("✓ تقبّل الله صلاتك");
+      }
+    };
+  });
+}
+
+function getNextPrayer(){
+  if(!prayerTimes)return"جاري التحميل...";
+  var now=new Date();
+  var cur=now.getHours()*60+now.getMinutes();
+  var toM=function(t){var p=t.split(":");return +p[0]*60+ +p[1];};
+  var nx=null,md=Infinity;
+  Object.keys(prayerNames).forEach(function(k){
+    var df=toM(prayerTimes[k])-cur;
+    if(df>0&&df<md){md=df;nx=prayerNames[k];}
+  });
+  if(!nx){nx="الفجر (غداً)";md=(24*60-cur)+toM(prayerTimes.Fajr);}
+  var h=Math.floor(md/60),m=md%60;
+  return nx+" (بعد "+AR(h)+"س "+AR(m)+"د)";
+}
+
+/* ── جلب المواقيت ── */
+function loadPrayerTimes(){
+  var d=new Date();
+  var dd=String(d.getDate()).padStart(2,"0"),mm=String(d.getMonth()+1).padStart(2,"0"),yy=d.getFullYear();
+  var c=CITIES[currentCity];
+  if(!c)return;
+  fetch(ADHAN+"/timings/"+dd+"-"+mm+"-"+yy+"?latitude="+c[0]+"&longitude="+c[1]+"&method=5").then(function(r){return r.json();}).then(function(j){
+    prayerTimes=j.data.timings;
+    renderPrayerCounter();
+    schedulePrayerNotifs();
+  }).catch(function(){});
+}
+
+/* ── إشعارات الصلاة ── */
+function schedulePrayerNotifs(){
+  if(!prayerTimes)return;
+  if(!('Notification' in window)||Notification.permission!=='granted')return;
+  var toM=function(t){var p=t.split(":");return +p[0]*60+ +p[1];};
+  Object.keys(prayerNames).forEach(function(k){
+    var t=toM(prayerTimes[k])-15;
+    if(t<0)return;
+    var h=Math.floor(t/60),m=t%60;
+    setTimeout(function(){
+      new Notification("🕌 حان وقت "+prayerNames[k],{
+        body:"تجهّز للصلاة - "+currentCity,
+        icon:"icon-192.png"
+      });
+    },(h*60+m)*60000-(new Date().getHours()*60+new Date().getMinutes())*60000);
+  });
+}
+
+/* ── إنشاء قسم المواقيت ── */
+function buildPrayerSection(){
+  var main=$(".main");if(!main)return;
+  if($("#prayer-section"))return;
+  var sec=document.createElement("section");
+  sec.className="view";
+  sec.id="prayer-section";
+  sec.innerHTML='<div class="page-intro"><span class="eyebrow">مواقيت الصلاة</span><h1>🕌 صلواتك اليومية</h1><p>حافظ على صلاتك في وقتها</p></div>'+
+    '<div style="margin-bottom:16px;">'+
+    '<label style="display:block;color:var(--muted);font-size:13px;margin-bottom:6px;">اختر مدينتك:</label>'+
+    '<select id="citySelect" style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-family:inherit;font-size:14px;">'+
+    Object.keys(CITIES).map(function(c){return '<option value="'+c+'"'+(c===currentCity?" selected":"")+'>'+c+'</option>';}).join("")+
+    '</select>'+
+    '</div>'+
+    '<div id="prayerCounterCard" class="zad-card"></div>'+
+    '<div id="prayerTimesList" class="zad-card" style="margin-top:14px;"></div>';
+  main.appendChild(sec);
+  
+  var sel=$("#citySelect");
+  if(sel){
+    sel.onchange=function(){
+      currentCity=sel.value;
+      localStorage.setItem("tq-city",currentCity);
+      loadPrayerTimes();
+    };
+  }
+  
+  renderPrayerTimesList();
+}
+
+function renderPrayerTimesList(){
+  var el=$("#prayerTimesList");
+  if(!el)return;
+  if(!prayerTimes){el.innerHTML='<div style="text-align:center;color:var(--muted);">جاري تحميل المواقيت...</div>';return;}
+  el.innerHTML='<h2 style="font-family:Amiri,serif;color:var(--gold);margin-bottom:12px;">📍 مواقيت '+currentCity+'</h2>'+
+    Object.keys(prayerNames).map(function(k){
+      return '<div style="display:flex;justify-content:space-between;padding:12px 16px;background:var(--paper);border-radius:10px;margin-bottom:8px;border:1px solid var(--line);">'+
+        '<span style="font-weight:700;">'+prayerNames[k]+'</span>'+
+        '<span style="color:var(--gold);font-weight:700;">'+AR(prayerTimes[k].slice(0,5))+'</span>'+
+      '</div>';
+    }).join("");
+}
+
+/* ── إضافة بطاقة في الصفحة الرئيسية ── */
+function addPrayerCardToHome(){
+  var home=$("#home");if(!home)return;
+  if($("#homePrayerCard"))return;
+  var card=document.createElement("div");
+  card.id="homePrayerCard";
+  card.className="zad-card";
+  card.style.cssText="cursor:pointer;";
+  card.innerHTML='<h2>🕌 صلوات اليوم</h2><div id="homePrayerPreview" style="text-align:center;color:var(--muted);">جاري التحميل...</div>';
+  var anchor=home.querySelector(".daily-quote");
+  if(anchor)anchor.insertAdjacentElement("afterend",card);
+  else home.appendChild(card);
+  card.onclick=function(){setView("prayer-section");};
+  updateHomePrayerPreview();
+}
+
+function updateHomePrayerPreview(){
+  var el=$("#homePrayerPreview");
+  if(!el)return;
+  var p=getTodayPrayers();
+  var prayers=p.data[p.today];
+  var done=Object.values(prayers).filter(function(v){return v;}).length;
+  el.innerHTML='<div style="font-size:15px;color:var(--ink);">'+AR(done)+' من ٥ صلوات</div>'+
+    '<div style="font-size:12px;color:var(--muted);margin-top:4px;">اضغطي للتفاصيل ←</div>';
+}
+
+/* ── إضافة زر في الشريط الجانبي ── */
+function addPrayerNavButton(){
+  var side=$(".side-nav"),mob=$(".mobile-nav");
+  if(side&&!side.querySelector('[data-view="prayer-section"]')){
+    var b=document.createElement("button");
+    b.className="nav-item";
+    b.dataset.view="prayer-section";
+    b.innerHTML='<span>🕌</span> الصلاة';
+    side.appendChild(b);
+  }
+  if(mob&&!mob.querySelector('[data-view="prayer-section"]')){
+    var m=document.createElement("button");
+    m.dataset.view="prayer-section";
+    m.innerHTML='<span>🕌</span>الصلاة';
+    mob.appendChild(m);
+  }
+}
+
+/* ── تشغيل عند تحميل الصفحة ── */
+function initPrayerFeature(){
+  buildPrayerSection();
+  addPrayerNavButton();
+  addPrayerCardToHome();
+  loadPrayerTimes();
+  setInterval(function(){
+    renderPrayerCounter();
+    updateHomePrayerPreview();
+  },60000);
+}
+
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initPrayerFeature);
+else initPrayerFeature();
+
+})();
