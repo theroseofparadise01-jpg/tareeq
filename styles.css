@@ -296,3 +296,15 @@ body.light .hero-copy h1,body.light .hero-copy p{color:#fff}
     bottom: 10px !important;
   }
 }
+/* ═══ أنماط عداد الصلاة (مضاف جديد) ═══ */
+.prayer-check-btn{
+  transition:all .2s!important;
+}
+.prayer-check-btn:hover{
+  transform:translateY(-2px)!important;
+  box-shadow:0 4px 12px rgba(45,134,89,.3)!important;
+}
+.prayer-check-btn.done{
+  background:linear-gradient(135deg,var(--green),var(--green-d))!important;
+  border-color:var(--green)!important;
+}
