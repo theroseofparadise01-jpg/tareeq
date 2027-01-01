@@ -433,10 +433,10 @@ function renderPrayerCounter(){
   var done=Object.values(prayers).filter(function(v){return v;}).length;
   
   container.innerHTML='<h2>🕌 صلوات اليوم</h2>'+
-    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">'+
+    '<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px;">'+
     Object.keys(prayers).map(function(k){
-      return '<button class="prayer-check-btn '+(prayers[k]?"done":"")+'" data-p="'+k+'" style="flex:1;min-width:80px;padding:12px;border-radius:12px;border:2px solid '+(prayers[k]?"var(--green)":"var(--line)")+';background:'+(prayers[k]?"var(--green-d)":"var(--paper)")+';color:'+(prayers[k]?"#fff":"var(--ink)")+';cursor:pointer;font-family:inherit;font-size:14px;font-weight:700;transition:.2s;">'+
-        (prayers[k]?"✓ ":"")+prayerNames[k]+
+      return '<button class="prayer-check-btn '+(prayers[k]?"done":"")+'" data-p="'+k+'" style="padding:14px 8px;border-radius:12px;border:2px solid '+(prayers[k]?"var(--green)":"var(--line)")+';background:'+(prayers[k]?"var(--green-d)":"var(--paper)")+';color:'+(prayers[k]?"#fff":"var(--ink)")+';cursor:pointer;font-family:inherit;font-size:13px;font-weight:700;transition:.2s;text-align:center;">'+
+        (prayers[k]?"✓<br>":"")+prayerNames[k]+
       '</button>';
     }).join("")+
     '</div>'+
@@ -449,6 +449,7 @@ function renderPrayerCounter(){
       p2.data[p2.today][btn.dataset.p]=!p2.data[p2.today][btn.dataset.p];
       localStorage.setItem("tq-prayers",JSON.stringify(p2.data));
       renderPrayerCounter();
+      updateHomePrayerPreview();
       if(p2.data[p2.today][btn.dataset.p]){
         if(window.toast)window.toast("✓ تقبّل الله صلاتك");
       }
@@ -480,6 +481,8 @@ function loadPrayerTimes(){
   fetch(ADHAN+"/timings/"+dd+"-"+mm+"-"+yy+"?latitude="+c[0]+"&longitude="+c[1]+"&method=5").then(function(r){return r.json();}).then(function(j){
     prayerTimes=j.data.timings;
     renderPrayerCounter();
+    renderPrayerTimesList();
+    updateHomePrayerPreview();
     schedulePrayerNotifs();
   }).catch(function(){});
 }
@@ -493,16 +496,21 @@ function schedulePrayerNotifs(){
     var t=toM(prayerTimes[k])-15;
     if(t<0)return;
     var h=Math.floor(t/60),m=t%60;
-    setTimeout(function(){
-      new Notification("🕌 حان وقت "+prayerNames[k],{
-        body:"تجهّز للصلاة - "+currentCity,
-        icon:"icon-192.png"
-      });
-    },(h*60+m)*60000-(new Date().getHours()*60+new Date().getMinutes())*60000);
+    var now=new Date();
+    var cur=now.getHours()*60+now.getMinutes();
+    var diff=(t-cur)*60000;
+    if(diff>0){
+      setTimeout(function(){
+        new Notification("🕌 حان وقت "+prayerNames[k],{
+          body:"تجهّز للصلاة - "+currentCity,
+          icon:"icon-192.png"
+        });
+      },diff);
+    }
   });
 }
 
-/* ── إنشاء قسم المواقيت ── */
+/* ── إنشاء قسم المواقيت (يُضاف قبل الفوتر) ── */
 function buildPrayerSection(){
   var main=$(".main");if(!main)return;
   if($("#prayer-section"))return;
@@ -518,7 +526,14 @@ function buildPrayerSection(){
     '</div>'+
     '<div id="prayerCounterCard" class="zad-card"></div>'+
     '<div id="prayerTimesList" class="zad-card" style="margin-top:14px;"></div>';
-  main.appendChild(sec);
+  
+  // ✅ نضيفه قبل الفوتر (مو في آخر الصفحة)
+  var footer=main.querySelector(".footer");
+  if(footer){
+    main.insertBefore(sec,footer);
+  }else{
+    main.appendChild(sec);
+  }
   
   var sel=$("#citySelect");
   if(sel){
@@ -528,8 +543,6 @@ function buildPrayerSection(){
       loadPrayerTimes();
     };
   }
-  
-  renderPrayerTimesList();
 }
 
 function renderPrayerTimesList(){
@@ -557,7 +570,12 @@ function addPrayerCardToHome(){
   var anchor=home.querySelector(".daily-quote");
   if(anchor)anchor.insertAdjacentElement("afterend",card);
   else home.appendChild(card);
-  card.onclick=function(){setView("prayer-section");};
+  card.onclick=function(){
+    // ✅ نفتح قسم الصلاة مباشرة
+    $$(".view").forEach(function(v){v.style.display=(v.id==="prayer-section")?"block":"none";});
+    $$("[data-view]").forEach(function(b){b.classList.toggle("active",b.dataset.view==="prayer-section");});
+    window.scrollTo({top:0,behavior:"instant"});
+  };
   updateHomePrayerPreview();
 }
 
@@ -571,7 +589,7 @@ function updateHomePrayerPreview(){
     '<div style="font-size:12px;color:var(--muted);margin-top:4px;">اضغطي للتفاصيل ←</div>';
 }
 
-/* ── إضافة زر في الشريط الجانبي ── */
+/* ── إضافة زر في الشريط الجانبي والسفلي ── */
 function addPrayerNavButton(){
   var side=$(".side-nav"),mob=$(".mobile-nav");
   if(side&&!side.querySelector('[data-view="prayer-section"]')){
@@ -579,12 +597,26 @@ function addPrayerNavButton(){
     b.className="nav-item";
     b.dataset.view="prayer-section";
     b.innerHTML='<span>🕌</span> الصلاة';
+    b.onclick=function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      $$(".view").forEach(function(v){v.style.display=(v.id==="prayer-section")?"block":"none";});
+      $$("[data-view]").forEach(function(btn){btn.classList.toggle("active",btn.dataset.view==="prayer-section");});
+      window.scrollTo({top:0,behavior:"instant"});
+    };
     side.appendChild(b);
   }
   if(mob&&!mob.querySelector('[data-view="prayer-section"]')){
     var m=document.createElement("button");
     m.dataset.view="prayer-section";
     m.innerHTML='<span>🕌</span>الصلاة';
+    m.onclick=function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      $$(".view").forEach(function(v){v.style.display=(v.id==="prayer-section")?"block":"none";});
+      $$("[data-view]").forEach(function(btn){btn.classList.toggle("active",btn.dataset.view==="prayer-section");});
+      window.scrollTo({top:0,behavior:"instant"});
+    };
     mob.appendChild(m);
   }
 }
