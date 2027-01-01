@@ -377,195 +377,6 @@ function init(){
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
-/* ═══ قسم الأدعية الشامل (مصادر موثوقة) ═══ */
-(function(){
-"use strict";
-
-var $=function(s){return document.querySelector(s);};
-var $$=function(s){return document.querySelectorAll(s);};
-
-/* ── الأدعية من مصادر موثوقة ── */
-var DUA_CATEGORIES={
-  "study":[
-    {text:"رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي وَاحْلُلْ عُقْدَةً مِّن لِّسَانِي يَفْقَهُوا قَوْلِي",source:"القرآن الكريم - طه: 25-28"},
-    {text:"اللَّهُمَّ انْفَعْنِي بِمَا عَلَّمْتَنِي، وَعَلِّمْنِي مَا يَنْفَعُنِي، وَزِدْنِي عِلْمًا",source:"رواه الترمذي وصححه الألباني"},
-    {text:"اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا",source:"رواه ابن ماجه وصححه الألباني"},
-    {text:"رَبِّ زِدْنِي عِلْمًا",source:"القرآن الكريم - طه: 114"},
-    {text:"اللَّهُمَّ اجْعَلْ فِي قَلْبِي نُورًا، وَفِي لِسَانِي نُورًا، وَفِي سَمْعِي نُورًا، وَفِي بَصَرِي نُورًا",source:"رواه البخاري ومسلم"}
-  ],
-  "parents":[
-    {text:"رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا",source:"القرآن الكريم - الإسراء: 24"},
-    {text:"اللَّهُمَّ اغْفِرْ لِي وَلِوَالِدَيَّ وَارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا",source:"رواه الحاكم وصححه"},
-    {text:"اللَّهُمَّ أَطِلْ عُمُرَهُمَا فِي طَاعَتِكَ، وَاحْفَظْهُمَا مِنْ كُلِّ سُوءٍ",source:"دعاء مأثور"},
-    {text:"رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ",source:"القرآن الكريم - إبراهيم: 41"},
-    {text:"اللَّهُمَّ ارْزُقْنِي بِرَّهُمَا فِي حَيَاتِهِمَا، وَمَغْفِرَتَهُمَا بَعْدَ وَفَاتِهِمَا",source:"دعاء مأثور"}
-  ],
-  "rain":[
-    {text:"اللَّهُمَّ صَيِّبًا نَافِعًا",source:"رواه البخاري"},
-    {text:"مُطِرْنَا بِفَضْلِ اللَّهِ وَرَحْمَتِهِ",source:"رواه البخاري ومسلم"},
-    {text:"اللَّهُمَّ حَوَالَيْنَا وَلَا عَلَيْنَا، اللَّهُمَّ عَلَى الْآكَامِ وَالظِّرَابِ وَبُطُونِ الْأَوْدِيَةِ وَمَنَابِتِ الشَّجَرِ",source:"رواه البخاري ومسلم"},
-    {text:"اللَّهُمَّ اسْقِنَا غَيْثًا مُغِيثًا مَرِيئًا مَرِيعًا، نَافِعًا غَيْرَ ضَارٍّ",source:"رواه أبو داود"}
-  ],
-  "leaving_home":[
-    {text:"بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",source:"رواه أبو داود والترمذي"},
-    {text:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ أَنْ أَضِلَّ أَوْ أُضَلَّ، أَوْ أَزِلَّ أَوْ أُزَلَّ، أَوْ أَظْلِمَ أَوْ أُظْلَمَ، أَوْ أَجْهَلَ أَوْ يُجْهَلَ عَلَيَّ",source:"رواه أبو داود"},
-    {text:"اللَّهُمَّ أَنْتَ صَاحِبِي فِي السَّفَرِ، وَخَلِيفَتِي فِي أَهْلِي",source:"رواه مسلم"}
-  ],
-  "entering_home":[
-    {text:"بِسْمِ اللَّهِ وَلَجْنَا، وَبِسْمِ اللَّهِ خَرَجْنَا، وَعَلَى اللَّهِ رَبِّنَا تَوَكَّلْنَا",source:"رواه أبو داود"},
-    {text:"اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ الْمَوْلِجِ وَخَيْرَ الْمَخْرَجِ، بِسْمِ اللَّهِ وَلَجْنَا، وَبِسْمِ اللَّهِ خَرَجْنَا، وَعَلَى اللَّهِ رَبِّنَا تَوَكَّلْنَا",source:"رواه أبو داود"}
-  ],
-  "travel":[
-    {text:"سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَى رَبِّنَا لَمُنقَلِبُونَ",source:"القرآن الكريم - الزخرف: 13-14"},
-    {text:"اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى",source:"رواه مسلم"},
-    {text:"اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا، وَاطْوِ عَنَّا بُعْدَهُ",source:"رواه مسلم"},
-    {text:"آيِبُونَ تَائِبُونَ عَابِدُونَ، لِرَبِّنَا حَامِدُونَ",source:"رواه مسلم"}
-  ],
-  "sickness":[
-    {text:"أَذْهِبِ الْبَأْسَ رَبَّ النَّاسِ، اشْفِ أَنْتَ الشَّافِي، لَا شِفَاءَ إِلَّا شِفَاؤُكَ، شِفَاءً لَا يُغَادِرُ سَقَمًا",source:"رواه البخاري ومسلم"},
-    {text:"اللَّهُمَّ رَبَّ النَّاسِ أَذْهِبِ الْبَأْسَ، اشْفِ أَنْتَ الشَّافِي، لَا شَافِيَ إِلَّا أَنْتَ، شِفَاءً لَا يُغَادِرُ سَقَمًا",source:"رواه البخاري"},
-    {text:"بِسْمِ اللَّهِ أَرْقِيكَ، مِنْ كُلِّ شَيْءٍ يُؤْذِيكَ، مِنْ شَرِّ كُلِّ نَفْسٍ أَوْ عَيْنِ حَاسِدٍ، اللَّهُ يَشْفِيكَ، بِسْمِ اللَّهِ أَرْقِيكَ",source:"رواه مسلم"},
-    {text:"أَعُوذُ بِاللَّهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ (يضع يده على موضع الألم)",source:"رواه مسلم"}
-  ],
-  "provision":[
-    {text:"اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ",source:"رواه الترمذي"},
-    {text:"اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا",source:"رواه ابن ماجه"},
-    {text:"اللَّهُمَّ بَارِكْ لَنَا فِيمَا رَزَقْتَنَا، وَقِنَا عَذَابَ النَّارِ",source:"دعاء مأثور"},
-    {text:"يَا فَتَّاحُ يَا عَلِيمُ، يَا رَزَّاقُ يَا كَرِيمُ، افْتَحْ لَنَا أَبْوَابَ رِزْقِكَ الْوَاسِعِ",source:"دعاء مأثور"}
-  ],
-  "worry":[
-    {text:"لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ",source:"القرآن الكريم - الأنبياء: 87"},
-    {text:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ",source:"رواه البخاري"},
-    {text:"حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",source:"القرآن الكريم - آل عمران: 173"},
-    {text:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ الْهَمِّ وَالْحَزَنِ",source:"رواه البخاري"}
-  ],
-  "sleep":[
-    {text:"بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",source:"رواه البخاري"},
-    {text:"اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ",source:"رواه أبو داود والترمذي"},
-    {text:"اللَّهُمَّ بِاسْمِكَ أَمُوتُ وَبِاسْمِكَ أَحْيَا",source:"رواه البخاري"},
-    {text:"سُبْحَانَ اللَّهِ (33)، الْحَمْدُ لِلَّهِ (33)، اللَّهُ أَكْبَرُ (34)",source:"رواه البخاري ومسلم"}
-  ],
-  "waking":[
-    {text:"الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",source:"رواه البخاري"},
-    {text:"لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",source:"رواه البخاري"},
-    {text:"الْحَمْدُ لِلَّهِ الَّذِي عَافَانِي فِي جَسَدِي، وَرَدَّ عَلَيَّ رُوحِي، وَأَذِنَ لِي بِذِكْرِهِ",source:"رواه الترمذي"}
-  ],
-  "general":[
-    {text:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ",source:"رواه البخاري ومسلم"},
-    {text:"لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",source:"رواه البخاري ومسلم"},
-    {text:"أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ",source:"رواه البخاري ومسلم"},
-    {text:"اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ",source:"دعاء مأثور"},
-    {text:"لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",source:"رواه البخاري"}
-  ]
-};
-
-var categoryNames={
-  "study":"📚 للدراسة والعلم",
-  "parents":"👨‍👩‍👧 للوالدين",
-  "rain":"🌧️ عند نزول المطر",
-  "leaving_home":"🚪 عند الخروج من المنزل",
-  "entering_home":"🏠 عند دخول المنزل",
-  "travel":"✈️ للسفر",
-  "sickness":"🏥 عند المرض",
-  "provision":"💰 للرزق",
-  "worry":"💚 للهم والحزن",
-  "sleep":"😴 قبل النوم",
-  "waking":"☀️ عند الاستيقاظ",
-  "general":"✨ أذكار متنوعة"
-};
-
-/* ── إنشاء قسم الأدعية ── */
-function buildDuaSection(){
-  var main=$(".main");if(!main)return;
-  if($("#dua-section"))return;
-  
-  var sec=document.createElement("section");
-  sec.className="view";
-  sec.id="dua-section";
-  sec.innerHTML='<div class="page-intro"><span class="eyebrow">أدعية مأثورة</span><h1>🤲 مكتبة الأدعية</h1><p>أدعية صحيحة من الكتاب والسنة</p></div>'+
-    '<div class="dua-tabs" id="duaTabs"></div>'+
-    '<div class="dua-list" id="duaList"></div>';
-  
-  var footer=main.querySelector(".footer");
-  if(footer){main.insertBefore(sec,footer);}
-  else{main.appendChild(sec);}
-  
-  renderDuaTabs();
-  renderDuaList("study");
-}
-
-function renderDuaTabs(){
-  var tabs=$("#duaTabs");
-  if(!tabs)return;
-  tabs.innerHTML=Object.keys(categoryNames).map(function(key,i){
-    return '<button class="dua-tab '+(i===0?"active":"")+'" data-cat="'+key+'">'+categoryNames[key]+'</button>';
-  }).join("");
-  
-  tabs.querySelectorAll(".dua-tab").forEach(function(tab){
-    tab.onclick=function(){
-      tabs.querySelectorAll(".dua-tab").forEach(function(t){t.classList.remove("active");});
-      tab.classList.add("active");
-      renderDuaList(tab.dataset.cat);
-    };
-  });
-}
-
-function renderDuaList(category){
-  var list=$("#duaList");
-  if(!list)return;
-  var duas=DUA_CATEGORIES[category]||[];
-  list.innerHTML=duas.map(function(d,i){
-    return '<article class="dua-card" style="background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:14px;">'+
-      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">'+
-        '<span style="background:var(--green-d);color:var(--gold);padding:4px 10px;border-radius:8px;font-size:12px;font-weight:700;">'+AR(i+1)+'</span>'+
-        '<button class="copy-dua-btn" data-text="'+d.text.replace(/"/g,'&quot;')+'" style="background:transparent;border:1px solid var(--line);color:var(--muted);padding:6px 12px;border-radius:8px;cursor:pointer;font-size:12px;">📋 نسخ</button>'+
-      '</div>'+
-      '<p style="font-family:Amiri,serif;font-size:20px;line-height:2;color:var(--ink);margin:0 0 10px;">'+d.text+'</p>'+
-      '<small style="color:var(--gold);font-size:12px;">📖 '+d.source+'</small>'+
-    '</article>';
-  }).join("");
-  
-  list.querySelectorAll(".copy-dua-btn").forEach(function(btn){
-    btn.onclick=function(){
-      var text=btn.dataset.text;
-      if(navigator.clipboard){
-        navigator.clipboard.writeText(text).then(function(){
-          btn.textContent="✓ تم النسخ";
-          setTimeout(function(){btn.textContent="📋 نسخ";},2000);
-        });
-      }
-    };
-  });
-}
-
-/* ── إضافة زر في القائمة ── */
-function addDuaNavButton(){
-  var side=$(".side-nav"),mob=$(".mobile-nav");
-  if(side&&!side.querySelector('[data-view="dua-section"]')){
-    var b=document.createElement("button");
-    b.className="nav-item";
-    b.dataset.view="dua-section";
-    b.innerHTML='<span>🤲</span> الأدعية';
-    side.appendChild(b);
-  }
-  if(mob&&!mob.querySelector('[data-view="dua-section"]')){
-    var m=document.createElement("button");
-    m.dataset.view="dua-section";
-    m.innerHTML='<span>🤲</span>الأدعية';
-    mob.appendChild(m);
-  }
-}
-
-/* ── التشغيل ── */
-function initDuaFeature(){
-  buildDuaSection();
-  addDuaNavButton();
-}
-
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initDuaFeature);
-else initDuaFeature();
-
-})();
 /* ═══ مواقيت الصلاة + عداد الصلاة (مضاف جديد - معزول) ═══ */
 (function(){
 "use strict";
@@ -801,5 +612,171 @@ function initPrayerFeature(){
 
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initPrayerFeature);
 else initPrayerFeature();
+
+})();
+
+/* ═══ قسم الأدعية الشامل (مصادر موثوقة) ═══ */
+(function(){
+"use strict";
+
+var $=function(s){return document.querySelector(s);};
+var AR=function(n){return String(n).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d];});};
+
+var DUA_CATEGORIES={
+  "study":[
+    {text:"رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي وَاحْلُلْ عُقْدَةً مِّن لِّسَانِي يَفْقَهُوا قَوْلِي",source:"القرآن الكريم - طه: 25-28"},
+    {text:"اللَّهُمَّ انْفَعْنِي بِمَا عَلَّمْتَنِي، وَعَلِّمْنِي مَا يَنْفَعُنِي، وَزِدْنِي عِلْمًا",source:"رواه الترمذي وصححه الألباني"},
+    {text:"اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا",source:"رواه ابن ماجه وصححه الألباني"},
+    {text:"رَبِّ زِدْنِي عِلْمًا",source:"القرآن الكريم - طه: 114"},
+    {text:"اللَّهُمَّ اجْعَلْ فِي قَلْبِي نُورًا، وَفِي لِسَانِي نُورًا، وَفِي سَمْعِي نُورًا، وَفِي بَصَرِي نُورًا",source:"رواه البخاري ومسلم"}
+  ],
+  "parents":[
+    {text:"رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا",source:"القرآن الكريم - الإسراء: 24"},
+    {text:"اللَّهُمَّ اغْفِرْ لِي وَلِوَالِدَيَّ وَارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا",source:"رواه الحاكم وصححه"},
+    {text:"رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ",source:"القرآن الكريم - إبراهيم: 41"},
+    {text:"اللَّهُمَّ أَطِلْ عُمُرَهُمَا فِي طَاعَتِكَ، وَاحْفَظْهُمَا مِنْ كُلِّ سُوءٍ",source:"دعاء مأثور"}
+  ],
+  "rain":[
+    {text:"اللَّهُمَّ صَيِّبًا نَافِعًا",source:"رواه البخاري"},
+    {text:"مُطِرْنَا بِفَضْلِ اللَّهِ وَرَحْمَتِهِ",source:"رواه البخاري ومسلم"},
+    {text:"اللَّهُمَّ حَوَالَيْنَا وَلَا عَلَيْنَا، اللَّهُمَّ عَلَى الْآكَامِ وَالظِّرَابِ وَبُطُونِ الْأَوْدِيَةِ وَمَنَابِتِ الشَّجَرِ",source:"رواه البخاري ومسلم"},
+    {text:"اللَّهُمَّ اسْقِنَا غَيْثًا مُغِيثًا مَرِيئًا مَرِيعًا، نَافِعًا غَيْرَ ضَارٍّ",source:"رواه أبو داود"}
+  ],
+  "leaving_home":[
+    {text:"بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",source:"رواه أبو داود والترمذي"},
+    {text:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ أَنْ أَضِلَّ أَوْ أُضَلَّ، أَوْ أَزِلَّ أَوْ أُزَلَّ، أَوْ أَظْلِمَ أَوْ أُظْلَمَ، أَوْ أَجْهَلَ أَوْ يُجْهَلَ عَلَيَّ",source:"رواه أبو داود"},
+    {text:"اللَّهُمَّ أَنْتَ صَاحِبِي فِي السَّفَرِ، وَخَلِيفَتِي فِي أَهْلِي",source:"رواه مسلم"}
+  ],
+  "entering_home":[
+    {text:"بِسْمِ اللَّهِ وَلَجْنَا، وَبِسْمِ اللَّهِ خَرَجْنَا، وَعَلَى اللَّهِ رَبِّنَا تَوَكَّلْنَا",source:"رواه أبو داود"},
+    {text:"اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ الْمَوْلِجِ وَخَيْرَ الْمَخْرَجِ",source:"رواه أبو داود"}
+  ],
+  "travel":[
+    {text:"سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَى رَبِّنَا لَمُنقَلِبُونَ",source:"القرآن الكريم - الزخرف: 13-14"},
+    {text:"اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى",source:"رواه مسلم"},
+    {text:"اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا، وَاطْوِ عَنَّا بُعْدَهُ",source:"رواه مسلم"},
+    {text:"آيِبُونَ تَائِبُونَ عَابِدُونَ، لِرَبِّنَا حَامِدُونَ",source:"رواه مسلم"}
+  ],
+  "sickness":[
+    {text:"أَذْهِبِ الْبَأْسَ رَبَّ النَّاسِ، اشْفِ أَنْتَ الشَّافِي، لَا شِفَاءَ إِلَّا شِفَاؤُكَ، شِفَاءً لَا يُغَادِرُ سَقَمًا",source:"رواه البخاري ومسلم"},
+    {text:"بِسْمِ اللَّهِ أَرْقِيكَ، مِنْ كُلِّ شَيْءٍ يُؤْذِيكَ، مِنْ شَرِّ كُلِّ نَفْسٍ أَوْ عَيْنِ حَاسِدٍ، اللَّهُ يَشْفِيكَ",source:"رواه مسلم"},
+    {text:"أَعُوذُ بِاللَّهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ",source:"رواه مسلم"}
+  ],
+  "provision":[
+    {text:"اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ",source:"رواه الترمذي"},
+    {text:"اللَّهُمَّ بَارِكْ لَنَا فِيمَا رَزَقْتَنَا، وَقِنَا عَذَابَ النَّارِ",source:"دعاء مأثور"},
+    {text:"اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا",source:"رواه ابن ماجه"}
+  ],
+  "worry":[
+    {text:"لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ",source:"القرآن الكريم - الأنبياء: 87"},
+    {text:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ",source:"رواه البخاري"},
+    {text:"حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",source:"القرآن الكريم - آل عمران: 173"}
+  ],
+  "sleep":[
+    {text:"بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",source:"رواه البخاري"},
+    {text:"اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ",source:"رواه أبو داود والترمذي"},
+    {text:"سُبْحَانَ اللَّهِ (33)، الْحَمْدُ لِلَّهِ (33)، اللَّهُ أَكْبَرُ (34)",source:"رواه البخاري ومسلم"}
+  ],
+  "waking":[
+    {text:"الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",source:"رواه البخاري"},
+    {text:"الْحَمْدُ لِلَّهِ الَّذِي عَافَانِي فِي جَسَدِي، وَرَدَّ عَلَيَّ رُوحِي، وَأَذِنَ لِي بِذِكْرِهِ",source:"رواه الترمذي"}
+  ],
+  "general":[
+    {text:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ",source:"رواه البخاري ومسلم"},
+    {text:"لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",source:"رواه البخاري ومسلم"},
+    {text:"أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ",source:"رواه البخاري ومسلم"},
+    {text:"لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",source:"رواه البخاري"}
+  ]
+};
+
+var categoryNames={
+  "study":"📚 للدراسة",
+  "parents":"👨‍👩‍👧 للوالدين",
+  "rain":"🌧️ عند المطر",
+  "leaving_home":"🚪 عند الخروج",
+  "entering_home":"🏠 عند الدخول",
+  "travel":"✈️ للسفر",
+  "sickness":"🏥 عند المرض",
+  "provision":"💰 للرزق",
+  "worry":"💚 للهم والحزن",
+  "sleep":"😴 قبل النوم",
+  "waking":"☀️ عند الاستيقاظ",
+  "general":"✨ أذكار متنوعة"
+};
+
+function buildDuaSection(){
+  var main=$(".main");if(!main)return;
+  if($("#dua-section"))return;
+  var sec=document.createElement("section");
+  sec.className="view";
+  sec.id="dua-section";
+  sec.innerHTML='<div class="page-intro"><span class="eyebrow">أدعية مأثورة</span><h1>🤲 مكتبة الأدعية</h1><p>أدعية صحيحة من الكتاب والسنة</p></div>'+
+    '<div class="dua-tabs" id="duaTabs"></div>'+
+    '<div class="dua-list" id="duaList"></div>';
+  var footer=main.querySelector(".footer");
+  if(footer){main.insertBefore(sec,footer);}
+  else{main.appendChild(sec);}
+  renderDuaTabs();
+  renderDuaList("study");
+}
+
+function renderDuaTabs(){
+  var tabs=$("#duaTabs");if(!tabs)return;
+  tabs.innerHTML=Object.keys(categoryNames).map(function(key,i){
+    return '<button class="dua-tab '+(i===0?"active":"")+'" data-cat="'+key+'">'+categoryNames[key]+'</button>';
+  }).join("");
+  tabs.querySelectorAll(".dua-tab").forEach(function(tab){
+    tab.onclick=function(){
+      tabs.querySelectorAll(".dua-tab").forEach(function(t){t.classList.remove("active");});
+      tab.classList.add("active");
+      renderDuaList(tab.dataset.cat);
+    };
+  });
+}
+
+function renderDuaList(category){
+  var list=$("#duaList");if(!list)return;
+  var duas=DUA_CATEGORIES[category]||[];
+  list.innerHTML=duas.map(function(d,i){
+    return '<article class="dua-card"><div class="dua-head"><span class="dua-num">'+AR(i+1)+'</span><button class="copy-dua-btn" data-text="'+d.text.replace(/"/g,'&quot;')+'">📋 نسخ</button></div><p class="dua-text">'+d.text+'</p><small class="dua-source">📖 '+d.source+'</small></article>';
+  }).join("");
+  list.querySelectorAll(".copy-dua-btn").forEach(function(btn){
+    btn.onclick=function(e){
+      e.stopPropagation();
+      var text=btn.dataset.text;
+      if(navigator.clipboard){
+        navigator.clipboard.writeText(text).then(function(){
+          btn.textContent="✓ تم النسخ";
+          setTimeout(function(){btn.textContent="📋 نسخ";},2000);
+        });
+      }
+    };
+  });
+}
+
+function addDuaNavButton(){
+  var side=$(".side-nav"),mob=$(".mobile-nav");
+  if(side&&!side.querySelector('[data-view="dua-section"]')){
+    var b=document.createElement("button");
+    b.className="nav-item";
+    b.dataset.view="dua-section";
+    b.innerHTML='<span>🤲</span> الأدعية';
+    side.appendChild(b);
+  }
+  if(mob&&!mob.querySelector('[data-view="dua-section"]')){
+    var m=document.createElement("button");
+    m.dataset.view="dua-section";
+    m.innerHTML='<span>🤲</span>الأدعية';
+    mob.appendChild(m);
+  }
+}
+
+function initDuaFeature(){
+  buildDuaSection();
+  addDuaNavButton();
+}
+
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initDuaFeature);
+else initDuaFeature();
 
 })();
