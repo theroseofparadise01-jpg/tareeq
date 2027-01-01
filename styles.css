@@ -308,3 +308,47 @@ body.light .hero-copy h1,body.light .hero-copy p{color:#fff}
   background:linear-gradient(135deg,var(--green),var(--green-d))!important;
   border-color:var(--green)!important;
 }
+/* ═══ أنماط قسم الأدعية ═══ */
+.dua-tabs{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:20px;
+}
+.dua-tab{
+  background:var(--paper);
+  border:1px solid var(--line);
+  color:var(--muted);
+  padding:10px 16px;
+  border-radius:30px;
+  cursor:pointer;
+  font-family:inherit;
+  font-size:13px;
+  transition:.2s;
+}
+.dua-tab:hover{
+  border-color:var(--green);
+  color:var(--ink);
+}
+.dua-tab.active{
+  background:var(--green);
+  color:#fff;
+  border-color:var(--green);
+}
+.dua-list{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.dua-card{
+  transition:.2s;
+}
+.dua-card:hover{
+  border-color:var(--green);
+  box-shadow:0 4px 12px rgba(45,134,89,.2);
+}
+.copy-dua-btn:hover{
+  background:var(--cream);
+  border-color:var(--green);
+  color:var(--green);
+}
