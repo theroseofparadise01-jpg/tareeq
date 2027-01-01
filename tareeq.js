@@ -705,6 +705,86 @@ var categoryNames={
 };
 
 function buildDuaSection(){
+  var main=$(".main");
+  if(!main)return;
+  if($("#dua-section"))return;
+  var sec=document.createElement("section");
+  sec.className="view";
+  sec.id="dua-section";
+  sec.innerHTML='<div class="page-intro"><span class="eyebrow">أدعية مأثورة</span><h1>🤲 مكتبة الأدعية</h1><p>أدعية صحيحة من الكتاب والسنة</p></div>'+
+    '<div class="dua-tabs" id="duaTabs"></div>'+
+    '<div class="dua-list" id="duaList"></div>';
+  var footer=main.querySelector(".footer");
+  if(footer){main.insertBefore(sec,footer);}
+  else{main.appendChild(sec);}
+  renderDuaTabs();
+  renderDuaList("study");
+}
+
+function renderDuaTabs(){
+  var tabs=$("#duaTabs");
+  if(!tabs)return;
+  tabs.innerHTML=Object.keys(categoryNames).map(function(key,i){
+    return '<button class="dua-tab '+(i===0?"active":"")+'" data-cat="'+key+'">'+categoryNames[key]+'</button>';
+  }).join("");
+  tabs.querySelectorAll(".dua-tab").forEach(function(tab){
+    tab.onclick=function(){
+      tabs.querySelectorAll(".dua-tab").forEach(function(t){t.classList.remove("active");});
+      tab.classList.add("active");
+      renderDuaList(tab.dataset.cat);
+    };
+  });
+}
+
+function renderDuaList(category){
+  var list=$("#duaList");
+  if(!list)return;
+  var duas=DUA_CATEGORIES[category]||[];
+  list.innerHTML=duas.map(function(d,i){
+    return '<article class="dua-card"><div class="dua-head"><span class="dua-num">'+AR(i+1)+'</span><button class="copy-dua-btn" data-text="'+d.text.replace(/"/g,'&quot;')+'">📋 نسخ</button></div><p class="dua-text">'+d.text+'</p><small class="dua-source">📖 '+d.source+'</small></article>';
+  }).join("");
+  list.querySelectorAll(".copy-dua-btn").forEach(function(btn){
+    btn.onclick=function(e){
+      e.stopPropagation();
+      var text=btn.dataset.text;
+      if(navigator.clipboard){
+        navigator.clipboard.writeText(text).then(function(){
+          btn.textContent="✓ تم النسخ";
+          setTimeout(function(){btn.textContent="📋 نسخ";},2000);
+        });
+      }
+    };
+  });
+}
+
+function addDuaNavButton(){
+  var side=$(".side-nav"),mob=$(".mobile-nav");
+  if(side&&!side.querySelector('[data-view="dua-section"]')){
+    var b=document.createElement("button");
+    b.className="nav-item";
+    b.dataset.view="dua-section";
+    b.innerHTML='<span>🤲</span> الأدعية';
+    side.appendChild(b);
+  }
+  if(mob&&!mob.querySelector('[data-view="dua-section"]')){
+    var m=document.createElement("button");
+    m.dataset.view="dua-section";
+    m.innerHTML='<span>🤲</span>الأدعية';
+    mob.appendChild(m);
+  }
+}
+
+function initDuaFeature(){
+  buildDuaSection();
+  addDuaNavButton();
+}
+
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initDuaFeature);
+else initDuaFeature();
+
+})();
+
+function buildDuaSection(){
   var main=$(".main");if(!main)return;
   if($("#dua-section"))return;
   var sec=document.createElement("section");
